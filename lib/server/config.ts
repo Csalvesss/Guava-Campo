@@ -10,13 +10,18 @@ import type { ModoSistema } from "@/lib/api-types";
  *   ou com DEMO_MODE=1. Dados de exemplo em memória, sem login.
  * - desligado: produção sem Firebase. Não recebe inscrições, para não
  *   guardar dado real de aluno em lugar provisório.
+ *
+ * Prévias do Netlify ficam sempre em demonstração, mesmo que a chave do
+ * Firebase tenha sido cadastrada para todos os contextos: o código de um
+ * pull request ainda não revisado nunca lê nem grava o banco real.
  */
+const CONTEXTOS_DE_PREVIA = ["deploy-preview", "branch-deploy", "dev"];
+
 export function modoDoSistema(): ModoSistema {
+  if (CONTEXTOS_DE_PREVIA.includes(process.env.GUAVA_DEPLOY_CONTEXT ?? "")) return "demonstracao";
   if (process.env.FIREBASE_SERVICE_ACCOUNT?.trim()) return "producao";
   if (process.env.DEMO_MODE === "1") return "demonstracao";
   if (process.env.NODE_ENV !== "production") return "demonstracao";
-  const contexto = process.env.GUAVA_DEPLOY_CONTEXT ?? "";
-  if (contexto === "deploy-preview" || contexto === "branch-deploy" || contexto === "dev") return "demonstracao";
   return "desligado";
 }
 

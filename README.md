@@ -112,8 +112,9 @@ npm run build
 ### 2. Netlify
 
 1. Repositório conectado; build `npm run build` (o `netlify.toml` fixa Node 22).
-2. Em **Site configuration > Environment variables**, cadastre as variáveis do `.env.example`. `FIREBASE_SERVICE_ACCOUNT` e `SESSION_SECRET` como secretas.
-3. Prévias de pull request rodam em demonstração, com dados fictícios.
+2. Em **Site configuration > Environment variables**, cadastre as variáveis do `.env.example`. `FIREBASE_SERVICE_ACCOUNT` e `SESSION_SECRET` como secretas e **só no contexto Production**.
+   - Cole o JSON da conta de serviço como está, sem base64: as funções do Netlify aceitam até 4 KB de variáveis no total.
+3. Prévias de pull request rodam em demonstração, com dados fictícios, mesmo que a chave do Firebase esteja disponível para elas.
 
 ## Dados pessoais
 
