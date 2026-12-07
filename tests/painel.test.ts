@@ -214,7 +214,7 @@ describe("mensagem de WhatsApp para o aluno", () => {
         "Olá, José. Esta é uma mensagem do Sindicato Rural de São José dos Campos.",
         "Sua vaga no curso Horticultura orgânica está confirmada.",
         "Datas: 21, 22 e 23 de dezembro, das 8h às 17h.",
-        "Local: Sede do Sindicato Rural, Rua Exemplo, 100 · Centro · São José dos Campos.",
+        "Local: Sede do Sindicato Rural, Rua Exemplo, 100, Centro, São José dos Campos.",
         "Grupo da turma: https://chat.whatsapp.com/exemplo-horta",
         "Para receber o certificado, é obrigatória a presença em todas as aulas, nos períodos da manhã e da tarde.",
       ].join("\n"),

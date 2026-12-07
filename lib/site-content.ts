@@ -7,7 +7,7 @@
  *
  *   NEXT_PUBLIC_SINDICATO_WHATSAPP  ex.: 5512999999999 (com 55 e DDD)
  *   NEXT_PUBLIC_SINDICATO_TELEFONE  ex.: (12) 3333-3333
- *   NEXT_PUBLIC_SINDICATO_ENDERECO  ex.: Rua ..., 100 · Centro · São José dos Campos
+ *   NEXT_PUBLIC_SINDICATO_ENDERECO  ex.: Rua Exemplo, 100, Centro, São José dos Campos
  */
 
 import { linkWhatsapp, somenteDigitos } from "./validation";

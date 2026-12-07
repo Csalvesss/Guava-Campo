@@ -38,7 +38,7 @@ export function criarEstadoDemonstracao(agora: Date = new Date()): EstadoMemoria
     cargaHoraria: dados.encontros.reduce((s, e) => s + e.cargaHoraria, 0),
     instrutorNome: null,
     local: "Sede do Sindicato Rural",
-    endereco: "Rua Exemplo, 100 · Centro · São José dos Campos",
+    endereco: "Rua Exemplo, 100, Centro, São José dos Campos",
     mapsUrl: null,
     municipio: "São José dos Campos",
     minParticipantes: 8,
@@ -80,7 +80,7 @@ export function criarEstadoDemonstracao(agora: Date = new Date()): EstadoMemoria
       minParticipantes: 3,
       status: "solicitada",
       local: "Bairro rural do Jaguari",
-      endereco: "Estrada Exemplo, km 5 · Jaguari · São José dos Campos",
+      endereco: "Estrada Exemplo, km 5, Jaguari, São José dos Campos",
     }),
     turma({
       id: "demo-ordenha",
@@ -92,7 +92,7 @@ export function criarEstadoDemonstracao(agora: Date = new Date()): EstadoMemoria
       status: "mobilizacao",
       confirmacaoAutomatica: true,
       local: "Sítio parceiro em São Francisco Xavier",
-      endereco: "Bairro São Francisco Xavier · São José dos Campos",
+      endereco: "Bairro São Francisco Xavier, São José dos Campos",
     }),
     turma({
       id: "demo-conservas",

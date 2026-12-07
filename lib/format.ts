@@ -7,6 +7,8 @@ const MESES = [
   "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
 ];
 const MESES_CURTOS = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
+/** Abreviaturas usuais em português: "dez.", mas "maio" por extenso. */
+const MESES_ABREVIADOS = ["jan.", "fev.", "mar.", "abr.", "maio", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
 const SEMANA = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
 const SEMANA_CURTA = ["dom", "seg", "ter", "qua", "qui", "sex", "sáb"];
 
@@ -45,12 +47,44 @@ export function diasDaSemanaPorExtenso(encontros: Encontro[]): string {
   return juntarLista(nomes);
 }
 
-/** Bloco de calendário do primeiro dia: { dia: "12", mes: "mar", semana: "qui" }. */
-export function calendarioDoInicio(encontros: Encontro[]): { dia: string; mes: string; semana: string } | null {
+export type CalendarioDoDia = {
+  dia: string;
+  /** "mar" */
+  mes: string;
+  /** "qui" */
+  semana: string;
+  /** "mar.", "maio" */
+  mesAbreviado: string;
+  /** "quinta" */
+  diaDaSemana: string;
+};
+
+/** Primeiro dia do curso, em partes, para a coluna de data. */
+export function calendarioDoInicio(encontros: Encontro[]): CalendarioDoDia | null {
   const primeiro = diasUnicos(encontros)[0];
   if (!primeiro) return null;
   const [, m, d] = primeiro.split("-").map(Number);
-  return { dia: String(d), mes: MESES_CURTOS[m - 1], semana: SEMANA_CURTA[diaDaSemana(primeiro)] };
+  const semana = diaDaSemana(primeiro);
+  return {
+    dia: String(d),
+    mes: MESES_CURTOS[m - 1],
+    semana: SEMANA_CURTA[semana],
+    mesAbreviado: MESES_ABREVIADOS[m - 1],
+    diaDaSemana: SEMANA[semana],
+  };
+}
+
+/** "De segunda a quarta, 3 dias de aula", "Terça e quinta, 2 dias de aula" ou "Sábado, 1 dia de aula". */
+export function resumoDosDias(encontros: Encontro[]): string {
+  const dias = `${quantidadeDeDias(encontros)} de aula`;
+  const semana = diasDaSemanaPorExtenso(encontros);
+  if (!semana) return maiuscula(dias);
+  const seguidos = semana.includes(" a ");
+  return `${seguidos ? `De ${semana}` : maiuscula(semana)}, ${dias}`;
+}
+
+function maiuscula(texto: string): string {
+  return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
 /** Horário do dia de aula: "8h às 17h" (do começo da manhã ao fim da tarde). */
@@ -85,24 +119,25 @@ export function periodoDasDatas(encontros: Encontro[]): string {
   return `${formatShortDate(primeiro)} a ${formatShortDate(ultimo)}`;
 }
 
-/** "08:00-12:00" -> "8h às 12h" */
+/** "08:00-12:00" -> "8h às 12h", com espaços não separáveis para a faixa não quebrar no meio da linha. */
 export function horarioLegivel(horario: string | null): string | null {
   if (!horario) return null;
   const m = horario.match(/^(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})$/);
   if (!m) return horario;
   const parte = (h: string, min: string) => `${Number(h)}h${min === "00" ? "" : min}`;
-  return `${parte(m[1], m[2])} às ${parte(m[3], m[4])}`;
+  return `${parte(m[1], m[2])}\u00a0às\u00a0${parte(m[3], m[4])}`;
 }
 
-/** "Manhã 8h às 12h · Tarde 13h às 17h" (usa o primeiro dia como referência). */
+/** "Manhã das 8h às 12h e tarde das 13h às 17h" (usa o primeiro dia como referência). */
 export function horariosDaTurma(encontros: Encontro[]): string | null {
   const primeiro = encontrosOrdenados(encontros)[0];
   if (!primeiro) return null;
-  const partes = [
-    primeiro.horarioManha ? `Manhã ${horarioLegivel(primeiro.horarioManha)}` : null,
-    primeiro.horarioTarde ? `Tarde ${horarioLegivel(primeiro.horarioTarde)}` : null,
-  ].filter(Boolean);
-  return partes.length ? partes.join(" · ") : null;
+  const manha = horarioLegivel(primeiro.horarioManha);
+  const tarde = horarioLegivel(primeiro.horarioTarde);
+  if (manha && tarde) return `Manhã das ${manha} e tarde das ${tarde}`;
+  if (manha) return `Manhã das ${manha}`;
+  if (tarde) return `Tarde das ${tarde}`;
+  return null;
 }
 
 export function quantidadeDeDias(encontros: Encontro[]): string {

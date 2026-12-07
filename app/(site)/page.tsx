@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarClock, Check, MessageCircle, Plus } from "lucide-react";
-import { CartaoTurma } from "@/components/site/cartao-turma";
+import { MessageCircle, Plus } from "lucide-react";
+import { LinhaDaAgenda } from "@/components/site/agenda";
 import type { ModoSistema, TurmaPublica } from "@/lib/api-types";
 import { modoDoSistema } from "@/lib/server/config";
 import { obterRepo } from "@/lib/server/get-repo";
@@ -29,22 +29,22 @@ export default async function Inicio() {
 
   return (
     <>
-      <Destaque totalCursos={turmas?.length ?? 0} />
+      <Destaque />
 
-      <section id="cursos" aria-labelledby="titulo-cursos" className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-16">
-        <h2 id="titulo-cursos" className="text-[1.75rem] sm:text-4xl">
-          Inscrições abertas
+      <section id="cursos" aria-labelledby="titulo-cursos" className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-16">
+        <h2 id="titulo-cursos" className="text-[1.875rem] sm:text-[2.5rem]">
+          Turmas com inscrições abertas
         </h2>
-        <p className="mt-1 text-lg text-ink-2 sm:mt-2">
-          Selecione o curso para conferir datas, local e vagas e realizar a inscrição.
+        <p className="mt-1 max-w-2xl text-lg text-ink-2 sm:mt-2">
+          Confira as datas, os horários e o local de cada turma antes de fazer a inscrição.
         </p>
 
         {turmas && turmas.length > 0 ? (
-          <div className="mt-6 grid gap-5 sm:mt-8 md:grid-cols-2">
+          <ol className="card -mx-4 mt-6 divide-y divide-line rounded-none px-4 sm:mx-0 sm:mt-8 sm:rounded-[1.25rem] sm:px-8 lg:px-10">
             {turmas.map((t) => (
-              <CartaoTurma key={t.id} turma={t} />
+              <LinhaDaAgenda key={t.id} turma={t} />
             ))}
-          </div>
+          </ol>
         ) : (
           <SemCursos modo={modo} erro={turmas === null} zap={zap} />
         )}
@@ -141,34 +141,19 @@ export default async function Inicio() {
   );
 }
 
-function Destaque({ totalCursos }: { totalCursos: number }) {
+/** Topo: o que é e para quem é. A agenda de turmas vem logo abaixo. */
+function Destaque() {
   return (
     <section className="border-b border-line bg-white">
-      <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-7 sm:px-6 sm:py-14 lg:grid-cols-[1.1fr_0.9fr] lg:py-20">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 pt-8 pb-10 sm:px-6 sm:pt-14 sm:pb-14 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:items-center lg:py-16">
         <div>
-          <h1 className="text-[2.125rem] leading-[1.06] sm:text-[3.25rem] lg:text-[3.75rem]">
+          <h1 className="text-[2.5rem] leading-[1.02] sm:text-[3.5rem] lg:text-[3.75rem]">
             Cursos gratuitos para quem vive do campo
           </h1>
-          <p className="mt-3 max-w-xl text-lg text-ink-2 sm:mt-4 sm:text-xl">
-            Cursos do SENAR-SP para produtores, trabalhadores rurais e suas famílias, em turmas organizadas pelo Sindicato
-            Rural de São José dos Campos.
+          <p className="mt-5 max-w-[34rem] text-lg text-ink-2 sm:text-xl">
+            Cursos do SENAR-SP para produtores, trabalhadores rurais e suas famílias, com certificado e instrutores
+            credenciados. As turmas são organizadas pelo Sindicato Rural de São José dos Campos.
           </p>
-          <div className="mt-7 hidden gap-3 sm:flex">
-            <a href="#cursos" className="btn btn-accent btn-lg">
-              {totalCursos > 0 ? `Ver ${totalCursos === 1 ? "o curso aberto" : `os ${totalCursos} cursos abertos`}` : "Ver cursos"}
-            </a>
-            <Link href="/minhas-inscricoes" className="btn btn-secondary btn-lg">
-              Consultar inscrição
-            </Link>
-          </div>
-          <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 font-semibold text-ink-2 sm:mt-7 sm:gap-x-6">
-            {["Cursos gratuitos", "Certificado do SENAR-SP", "Instrutores credenciados"].map((item) => (
-              <li key={item} className="flex items-center gap-1.5">
-                <Check className="size-5 text-brand-600" strokeWidth={3} aria-hidden />
-                {item}
-              </li>
-            ))}
-          </ul>
         </div>
 
         <div className="hidden lg:block">
@@ -177,8 +162,8 @@ function Destaque({ totalCursos }: { totalCursos: number }) {
             alt="Turma em aula prática de um curso no campo"
             width={1600}
             height={900}
-            sizes="(min-width: 1152px) 470px, 40vw"
-            className="aspect-[4/3] w-full rounded-3xl object-cover"
+            sizes="(min-width: 1152px) 440px, 36vw"
+            className="aspect-[5/4] w-full rounded-2xl object-cover"
           />
         </div>
       </div>
@@ -199,10 +184,9 @@ function SemCursos({ modo, erro, zap }: { modo: ModoSistema; erro: boolean; zap:
       : "Novas turmas são abertas ao longo do ano. Entre em contato com o Sindicato Rural para receber informações sobre as próximas turmas.";
 
   return (
-    <div className="card mt-8 flex flex-col items-center px-6 py-12 text-center">
-      <CalendarClock className="size-14 text-brand-600" strokeWidth={1.75} aria-hidden />
-      <h3 className="mt-4 text-2xl">{titulo}</h3>
-      <p className="mt-2 max-w-md text-lg text-ink-2">{texto}</p>
+    <div className="card mt-8 px-5 py-10 sm:px-10">
+      <h3 className="text-2xl">{titulo}</h3>
+      <p className="mt-2 max-w-xl text-lg text-ink-2">{texto}</p>
       {zap ? (
         <a href={zap} target="_blank" rel="noopener noreferrer" className="btn btn-zap btn-lg mt-6">
           <MessageCircle className="size-6" aria-hidden />

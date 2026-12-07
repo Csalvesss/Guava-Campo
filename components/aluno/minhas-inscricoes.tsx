@@ -2,21 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
-import {
-  AlertCircle,
-  Award,
-  Ban,
-  CheckCircle2,
-  ClipboardList,
-  Clock3,
-  FileText,
-  ListOrdered,
-  Loader2,
-  MessageCircle,
-  XCircle,
-  type LucideIcon,
-} from "lucide-react";
-import { CalendarioInicio, DetalhesTurma } from "@/components/site/cartao-turma";
+import { AlertCircle, ClipboardList, FileText, Loader2, MessageCircle, type LucideIcon } from "lucide-react";
+import { DataDaTurma, DetalhesTurma, TipoECarga } from "@/components/site/agenda";
 import type { ConsultaAluno, InscricaoDoAluno } from "@/lib/api-types";
 import { FREQUENCIA_MINIMA, STATUS_INSCRICAO_ATIVA } from "@/lib/business-rules";
 import {
@@ -254,8 +241,10 @@ function Lista({ consulta, aoSair }: { consulta: Consulta; aoSair: () => void })
 
   return (
     <div className="mx-auto max-w-3xl">
-      <p className="text-lg font-bold text-brand-700">Olá, {aluno.primeiroNome}</p>
-      <h1 className="mt-1 text-[1.75rem] sm:text-[2.25rem]">Minhas inscrições</h1>
+      <h1 className="text-[1.875rem] sm:text-[2.25rem]">Minhas inscrições</h1>
+      <p className="mt-2 text-lg text-ink-2">
+        Olá, {aluno.primeiroNome}. Confira a situação de cada inscrição e os dados das turmas.
+      </p>
 
       {aluno.inscricoes.length === 0 ? (
         <Mensagem
@@ -271,9 +260,9 @@ function Lista({ consulta, aoSair }: { consulta: Consulta; aoSair: () => void })
       ) : (
         <>
           {ativas.length > 0 ? (
-            <section aria-label="Próximos cursos" className="mt-6 grid gap-5">
+            <section aria-label="Próximos cursos" className={FOLHA}>
               {ativas.map((i) => (
-                <CartaoInscricao key={i.id} inscricao={i} token={token} />
+                <LinhaInscricao key={i.id} inscricao={i} token={token} />
               ))}
             </section>
           ) : null}
@@ -282,9 +271,9 @@ function Lista({ consulta, aoSair }: { consulta: Consulta; aoSair: () => void })
               <h2 id="titulo-anteriores" className="text-2xl">
                 Histórico
               </h2>
-              <div className="mt-4 grid gap-5">
+              <div className={FOLHA}>
                 {anteriores.map((i) => (
-                  <CartaoInscricao key={i.id} inscricao={i} token={token} />
+                  <LinhaInscricao key={i.id} inscricao={i} token={token} />
                 ))}
               </div>
             </section>
@@ -304,14 +293,16 @@ function Lista({ consulta, aoSair }: { consulta: Consulta; aoSair: () => void })
   );
 }
 
-type Visual = { rotulo: string; Icone: LucideIcon; faixa: string; texto: string };
+/** Folha branca com as inscrições separadas por divisórias; no celular ocupa a largura toda. */
+const FOLHA = "card -mx-4 mt-6 divide-y divide-line rounded-none px-4 sm:mx-0 sm:rounded-[1.25rem] sm:px-8";
+
+type Visual = { rotulo: string; cor: string; texto: string };
 
 function visualDaInscricao(i: InscricaoDoAluno): Visual {
   if (i.statusTurma === "cancelada" && i.status !== "concluida") {
     return {
       rotulo: "Turma cancelada",
-      Icone: Ban,
-      faixa: "bg-slate-100 text-slate-800",
+      cor: "text-ink-3",
       texto: "Esta turma foi cancelada. O Sindicato Rural informará a abertura de novas turmas.",
     };
   }
@@ -319,8 +310,7 @@ function visualDaInscricao(i: InscricaoDoAluno): Visual {
     case "confirmada":
       return {
         rotulo: "Vaga confirmada",
-        Icone: CheckCircle2,
-        faixa: "bg-brand-100 text-brand-900",
+        cor: "text-brand-700",
         texto:
           i.statusTurma === "em_andamento"
             ? "Curso em andamento. A presença é obrigatória em todas as aulas, em todos os períodos."
@@ -329,64 +319,54 @@ function visualDaInscricao(i: InscricaoDoAluno): Visual {
     case "lista_espera":
       return {
         rotulo: "Lista de espera",
-        Icone: ListOrdered,
-        faixa: "bg-slate-100 text-slate-800",
+        cor: "text-ink-3",
         texto:
           "As vagas desta turma estão preenchidas. Em caso de desistência, o Sindicato Rural entra em contato pelo WhatsApp.",
       };
     case "concluida":
       return {
         rotulo: "Curso concluído",
-        Icone: Award,
-        faixa: "bg-accent-100 text-accent-700",
+        cor: "text-accent-700",
         texto: "Curso concluído. O certificado é emitido pelo SENAR-SP.",
       };
     case "reprovada":
       return {
         rotulo: "Não aprovado",
-        Icone: XCircle,
-        faixa: "bg-red-50 text-red-800",
+        cor: "text-red-700",
         texto:
           "O certificado exige presença em 100% da carga horária. Em caso de dúvida, entre em contato com o Sindicato Rural.",
       };
     case "desistente":
       return {
         rotulo: "Inscrição cancelada",
-        Icone: Ban,
-        faixa: "bg-slate-100 text-slate-800",
+        cor: "text-ink-3",
         texto: "Esta inscrição foi cancelada.",
       };
     default:
       return {
         rotulo: "Aguardando confirmação",
-        Icone: Clock3,
-        faixa: "bg-accent-100 text-accent-700",
+        cor: "text-accent-700",
         texto: "Inscrição em análise. A confirmação da vaga será enviada pelo WhatsApp.",
       };
   }
 }
 
-function CartaoInscricao({ inscricao: i, token }: { inscricao: InscricaoDoAluno; token: string }) {
+function LinhaInscricao({ inscricao: i, token }: { inscricao: InscricaoDoAluno; token: string }) {
   const visual = visualDaInscricao(i);
-  const { Icone } = visual;
   const mostrarPresenca =
     (i.statusTurma === "em_andamento" || i.status === "concluida" || i.status === "reprovada") && i.percentualFrequencia > 0;
 
   return (
-    <article className="card overflow-hidden">
-      <p className={`flex items-center gap-2 px-5 py-3 text-[1.0625rem] font-bold sm:px-6 ${visual.faixa}`}>
-        <Icone className="size-5 shrink-0" aria-hidden />
-        {visual.rotulo}
-      </p>
-      <div className="p-5 sm:p-6">
-        <div className="flex gap-4">
-          <CalendarioInicio turma={i} />
-          <div className="min-w-0">
-            <h3 className="text-xl sm:text-[1.375rem]">{i.cursoNome}</h3>
-            <p className="mt-1 text-[0.9375rem] font-semibold text-ink-3">{i.cargaHoraria} horas</p>
-          </div>
-        </div>
-        <p className="mt-4 text-lg text-ink-2">{visual.texto}</p>
+    <article className="grid grid-cols-[3.75rem_minmax(0,1fr)] gap-x-3 py-8 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-x-6">
+      <DataDaTurma encontros={i.encontros} />
+      <div className="min-w-0">
+        <p className={`status text-[1.0625rem] ${visual.cor}`}>{visual.rotulo}</p>
+        <h3 className="mt-2 text-[1.5rem] sm:text-[1.75rem]">{i.cursoNome}</h3>
+        <TipoECarga cargaHoraria={i.cargaHoraria} />
+      </div>
+
+      <div className="col-span-2 mt-5 min-w-0 sm:col-span-1 sm:col-start-2">
+        <p className="text-lg text-ink-2">{visual.texto}</p>
 
         {i.grupoWhatsapp ? (
           <a href={i.grupoWhatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-zap btn-lg mt-5 w-full">
@@ -405,7 +385,7 @@ function CartaoInscricao({ inscricao: i, token }: { inscricao: InscricaoDoAluno;
 
         {mostrarPresenca ? <Presenca percentual={i.percentualFrequencia} /> : null}
 
-        <div className="mt-5 border-t border-line pt-5">
+        <div className="mt-6">
           <DetalhesTurma turma={i} />
         </div>
       </div>
@@ -438,8 +418,8 @@ function Certificado({
         {baixando ? "Baixando…" : "Baixar certificado"}
       </button>
       <p className="mt-3 text-center text-[0.9375rem] text-ink-2">
-        Emitido em {formatFullDate(certificado.emitidoEm)} ·{" "}
-        <span className="whitespace-nowrap">Código {certificado.codigo}</span>
+        Emitido em {formatFullDate(certificado.emitidoEm)}
+        <span className="block">Código {certificado.codigo}</span>
       </p>
       {falha ? (
         <p role="alert" className="field-error justify-center">

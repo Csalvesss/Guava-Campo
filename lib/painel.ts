@@ -271,7 +271,8 @@ export function saudacaoDoSindicato(nomeCompleto: string): string {
 export function mensagemParaAluno(insc: Inscricao, turma: Turma, enderecoDoSite?: string): string {
   const saudacao = saudacaoDoSindicato(insc.alunoNome);
   const quando = diasPorExtenso(turma.encontros);
-  const horario = horarioDoDia(turma.encontros);
+  // Texto para copiar e colar no WhatsApp: espaços comuns, sem os não separáveis da tela.
+  const horario = horarioDoDia(turma.encontros)?.replace(/\u00a0/g, " ") ?? null;
   const onde = [turma.local, turma.endereco].filter(Boolean).join(", ");
   const download = enderecoDoSite
     ? `Para fazer o download, acesse ${enderecoDoSite}/minhas-inscricoes.`
