@@ -1,32 +1,11 @@
 rules_version = '2';
 
+// O site não usa o Cloud Storage: os PDFs de certificado ficam no Firestore,
+// gravados pelo servidor. Fica tudo fechado.
 service firebase.storage {
   match /b/{bucket}/o {
-    function signedIn() {
-      return request.auth != null;
-    }
-
-    function tenant() {
-      return signedIn() ? request.auth.token.sindicatoId : null;
-    }
-
-    function isStaff() {
-      return signedIn() && request.auth.token.role in ["super_admin", "admin_sindicato", "mobilizador", "instrutor"];
-    }
-
-    match /sindicatos/{sindicatoId}/{allPaths=**} {
-      allow read: if true;
-      allow write: if isStaff() && (request.auth.token.role == "super_admin" || tenant() == sindicatoId);
-    }
-
-    match /comprovantes/{sindicatoId}/{alunoId}/{fileName} {
-      allow read: if isStaff() && (request.auth.token.role == "super_admin" || tenant() == sindicatoId);
-      allow write: if signedIn() && tenant() == sindicatoId;
-    }
-
-    match /certificados/{sindicatoId}/{fileName} {
-      allow read: if true;
-      allow write: if isStaff() && (request.auth.token.role == "super_admin" || tenant() == sindicatoId);
+    match /{allPaths=**} {
+      allow read, write: if false;
     }
   }
 }

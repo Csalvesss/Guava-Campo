@@ -1,298 +1,376 @@
 @import "tailwindcss";
 
 /* ============================================================
-   Guava Campo — Design System
-   "Agrarian Editorial": warm paper base, deep pine greens,
-   harvest gold + guava-coral signature. Fraunces + Hanken Grotesk.
+   Sindicato Rural de São José dos Campos · Cursos SENAR-SP
+   Visual claro, verde do sindicato e amarelo de destaque.
+   Feito para celular: letra grande, botões altos, contraste alto.
    ============================================================ */
 
 @theme {
-  /* Typography */
-  --font-sans: var(--ff-body), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
-  --font-display: var(--ff-display), ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: var(--ff-sans), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--ff-display), Georgia, "Times New Roman", serif;
 
-  /* Brand — greens */
-  --color-pine: #12281c;        /* darkest ink-green */
-  --color-forest: #1b4332;      /* primary deep green */
-  --color-moss: #2d6a4f;        /* mid green */
-  --color-leaf: #40916c;        /* bright leaf accent */
-  --color-sage: #74a892;        /* muted green */
-  --color-mist: #cfe3d6;        /* pale green line */
+  /* Verde do sindicato */
+  --color-brand-50: #eef8f2;
+  --color-brand-100: #d6eedf;
+  --color-brand-200: #acdcbf;
+  --color-brand-300: #78c497;
+  --color-brand-400: #3ea86b;
+  --color-brand-500: #149150;
+  --color-brand-600: #087a3d;
+  --color-brand-700: #066634;
+  --color-brand-800: #06502b;
+  --color-brand-900: #063d22;
+  --color-brand-950: #032816;
 
-  /* Warm accents */
-  --color-harvest: #d8a13a;     /* harvest gold */
-  --color-harvest-deep: #b47e20;
-  --color-guava: #d1495b;       /* guava-coral signature */
-  --color-guava-soft: #e8a6a0;
-  --color-clay: #c26a3d;        /* terracotta */
+  /* Amarelo de destaque */
+  --color-accent-50: #fffaeb;
+  --color-accent-100: #fff0c2;
+  --color-accent-200: #ffe08a;
+  --color-accent-300: #ffcc4d;
+  --color-accent-400: #f2b300;
+  --color-accent-500: #d69c00;
+  --color-accent-600: #a87800;
+  --color-accent-700: #7a5600;
 
-  /* Surfaces (warm paper) */
-  --color-paper: #f6f1e7;       /* page base */
-  --color-paper-2: #efe7d7;     /* deeper paper */
-  --color-cream: #fbf8f1;       /* raised cards */
-  --color-ink: #1a2620;         /* body text */
-  --color-ink-soft: #4a5b52;    /* secondary text */
-  --color-line: #ede6d7;        /* warm, very light hairline on paper */
+  /* Superfícies e texto */
+  --color-canvas: #f5f7f4;
+  --color-surface: #ffffff;
+  --color-ink: #12201a;
+  --color-ink-2: #3c4a43;
+  --color-ink-3: #5f6d66;
+  --color-line: #dde5df;
+  --color-line-2: #c3cec7;
 
-  --radius-card: 18px;
+  /* Verde do WhatsApp (texto escuro por cima, para dar contraste) */
+  --color-zap: #25d366;
+  --color-zap-ink: #062b16;
 
-  --shadow-soft: 0 1px 2px rgba(18, 40, 28, 0.04), 0 8px 24px -12px rgba(18, 40, 28, 0.18);
-  --shadow-lift: 0 2px 6px rgba(18, 40, 28, 0.06), 0 24px 48px -20px rgba(18, 40, 28, 0.28);
+  --shadow-card: 0 1px 2px rgb(6 61 34 / 0.05), 0 6px 20px -10px rgb(6 61 34 / 0.18);
+  --shadow-pop: 0 2px 8px rgb(6 61 34 / 0.08), 0 24px 48px -18px rgb(6 61 34 / 0.32);
 }
 
-/* ---- Base ----
-   Element-level rules live in @layer base so Tailwind utility classes
-   (text-white, font-display, etc.) always win over these defaults. */
 @layer base {
-  * {
-    box-sizing: border-box;
-  }
-
   html {
-    scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
-    min-height: 100vh;
-    background-color: var(--color-paper);
+    min-height: 100dvh;
+    background-color: var(--color-canvas);
     color: var(--color-ink);
     font-family: var(--font-sans);
-    font-feature-settings: "ss01", "cv01";
-    line-height: 1.55;
+    font-size: 1.0625rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  ::selection {
-    background: var(--color-forest);
-    color: #fff;
-  }
-
-  h1, h2, h3, h4 {
+  /* Títulos em Fraunces (serifa suave); texto e interface em Figtree. */
+  h1,
+  h2,
+  h3 {
+    color: var(--color-brand-950);
     font-family: var(--font-display);
-    font-weight: 560;
-    letter-spacing: -0.015em;
-    line-height: 1.05;
-    color: var(--color-pine);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.12;
+    text-wrap: balance;
   }
 
-  button, input, select, textarea {
-    font: inherit;
+  h4 {
+    color: var(--color-brand-950);
+    font-weight: 700;
+    line-height: 1.25;
   }
 
-  a {
-    color: inherit;
-    text-decoration: none;
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-accent-300);
+    color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 3px solid color-mix(in srgb, var(--color-leaf) 55%, transparent);
+    outline: 3px solid var(--color-accent-400);
     outline-offset: 2px;
-    border-radius: 4px;
+  }
+
+  summary {
+    cursor: pointer;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
-/* ---- Paper texture: subtle grain over everything ---- */
-.grain::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  opacity: 0.5;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
-}
+@layer components {
+  /* ---------- Botões ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    padding: 0.625rem 1.25rem;
+    border: 2px solid transparent;
+    border-radius: 0.875rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease;
+  }
 
-/* ---- Eyebrow / kicker ---- */
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--color-moss);
-}
+  .btn:active:not(:disabled) {
+    transform: translateY(1px);
+  }
 
-.eyebrow::before {
-  content: "";
-  width: 1.6rem;
-  height: 2px;
-  background: var(--color-harvest);
-}
+  .btn:disabled,
+  .btn[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
 
-.eyebrow.no-rule::before {
-  display: none;
-}
+  .btn-lg {
+    min-height: 3.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 1rem;
+    font-size: 1.0625rem;
+  }
 
-/* ---- Field inputs ---- */
-.field-input {
-  width: 100%;
-  border-radius: 12px;
-  border: none;
-  background: #ffffff;
-  padding: 0.8rem 0.95rem;
-  color: var(--color-ink);
-  font-size: 1rem;
-  box-shadow: 0 1px 2px rgba(18, 40, 28, 0.06);
-  transition: box-shadow 160ms ease;
-}
+  .btn-sm {
+    min-height: 2.5rem;
+    padding: 0.375rem 0.875rem;
+    border-radius: 0.75rem;
+    font-size: 0.9375rem;
+  }
 
-.field-input::placeholder {
-  color: color-mix(in srgb, var(--color-ink-soft) 70%, transparent);
-}
+  .btn-primary {
+    background: var(--color-brand-600);
+    color: #ffffff;
+    box-shadow: 0 1px 2px rgb(6 61 34 / 0.2);
+  }
 
-.field-input:focus {
-  outline: none;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-leaf) 22%, transparent);
-}
+  .btn-primary:hover:not(:disabled) {
+    background: var(--color-brand-700);
+  }
 
-/* ---- Buttons ---- */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 2.75rem;
-  border: 1px solid transparent;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 0.95rem;
-  line-height: 1;
-  padding: 0.85rem 1.4rem;
-  letter-spacing: 0;
-  transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, color 160ms ease;
-  cursor: pointer;
-  white-space: nowrap;
-}
+  .btn-accent {
+    background: var(--color-accent-400);
+    color: var(--color-brand-950);
+    box-shadow: 0 1px 2px rgb(122 86 0 / 0.25);
+  }
 
-.btn:active {
-  transform: translateY(1px);
-}
-.btn-primary {
-  background: var(--color-forest);
-  color: #fbf8f1;
-  box-shadow: var(--shadow-soft);
-}
+  .btn-accent:hover:not(:disabled) {
+    background: var(--color-accent-300);
+  }
 
-.btn-primary:hover {
-  background: var(--color-pine);
-}
+  /* Botão secundário: fundo verde-claro, sem contorno. */
+  .btn-secondary {
+    background: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
 
-.btn-gold {
-  background: var(--color-harvest);
-  color: var(--color-pine);
-  box-shadow: var(--shadow-soft);
-}
+  .btn-secondary:hover:not(:disabled) {
+    background: #c3e5d0;
+  }
 
-.btn-gold:hover {
-  background: var(--color-harvest-deep);
-  color: #fff;
-}
+  .btn-ghost {
+    background: transparent;
+    color: var(--color-brand-700);
+  }
 
-.btn-ghost {
-  background: color-mix(in srgb, var(--color-forest) 9%, transparent);
-  color: var(--color-forest);
-}
+  .btn-ghost:hover:not(:disabled) {
+    background: var(--color-brand-50);
+  }
 
-.btn-ghost:hover {
-  background: color-mix(in srgb, var(--color-forest) 15%, transparent);
-}
+  .btn-zap {
+    background: var(--color-zap);
+    color: var(--color-zap-ink);
+    box-shadow: 0 1px 2px rgb(6 43 22 / 0.2);
+  }
 
-.btn-light {
-  background: #ffffff;
-  color: var(--color-forest);
-  box-shadow: var(--shadow-soft);
-}
+  .btn-zap:hover:not(:disabled) {
+    background: #3ee07b;
+  }
 
-.btn-light:hover {
-  background: var(--color-cream);
-}
+  .btn-danger {
+    background: #fdeceb;
+    color: #b42318;
+  }
 
-/* ---- Card (borderless, separated by soft shadow) ---- */
-.card {
-  background: var(--color-cream);
-  border-radius: var(--radius-card);
-  box-shadow: 0 1px 2px rgba(18, 40, 28, 0.05), 0 10px 24px -20px rgba(18, 40, 28, 0.25);
-}
+  .btn-danger:hover:not(:disabled) {
+    background: #fbd8d4;
+  }
 
-.card-soft {
-  box-shadow: var(--shadow-soft);
-}
+  /* ---------- Campos de formulário ---------- */
+  .label {
+    display: block;
+    margin-bottom: 0.375rem;
+    color: var(--color-ink);
+    font-size: 1rem;
+    font-weight: 700;
+  }
 
-/* ---- Chips / badges ---- */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  border-radius: 999px;
-  padding: 0.28rem 0.7rem;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
+  .hint {
+    color: var(--color-ink-3);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
 
-/* ---- Contour decoration (topographic lines) ---- */
-.contour-bg {
-  background-image: repeating-radial-gradient(
-    circle at 30% 20%,
-    color-mix(in srgb, var(--color-moss) 8%, transparent) 0 1px,
-    transparent 1px 34px
-  );
-}
+  .input {
+    display: block;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.75rem 1rem;
+    border: 2px solid var(--color-line-2);
+    border-radius: 0.875rem;
+    background: #ffffff;
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    transition:
+      border-color 150ms ease,
+      box-shadow 150ms ease;
+  }
 
-/* ---- Reveal on load (staggered) ---- */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+  .input::placeholder {
+    color: #8a968f;
+  }
 
-.reveal {
-  opacity: 0;
-  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  .input:hover {
+    border-color: #9fb0a6;
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: var(--color-brand-600);
+    box-shadow: 0 0 0 4px rgb(8 122 61 / 0.16);
+  }
+
+  .input[aria-invalid="true"] {
+    border-color: #d92d20;
+  }
+
+  .input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 4px rgb(217 45 32 / 0.16);
+  }
+
+  .input-sm {
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border-width: 1px;
+    border-radius: 0.625rem;
+    font-size: 1rem;
+  }
+
+  select.input {
+    appearance: none;
+    padding-right: 2.75rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23066634' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-position: right 0.875rem center;
+    background-repeat: no-repeat;
+  }
+
+  .field-error {
+    display: flex;
+    gap: 0.375rem;
+    margin-top: 0.375rem;
+    color: #b42318;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* ---------- Cartões e situação ---------- */
+  /* Cartão branco sem contorno: a sombra leve separa do fundo. */
+  .card {
+    border-radius: 1.25rem;
+    background: #ffffff;
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Situação em texto, sem caixa em volta: um ponto na cor do texto e a palavra. */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .status::before {
+    content: "";
+    flex-shrink: 0;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: currentColor;
+  }
+
+  /* ---------- Texto corrido (políticas) ---------- */
+  .prose-simples {
+    color: var(--color-ink-2);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+  }
+
+  .prose-simples > * + * {
+    margin-top: 1rem;
+  }
+
+  .prose-simples strong {
+    color: var(--color-ink);
+  }
+
+  .prose-simples a,
+  .link {
+    color: var(--color-brand-700);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .prose-simples a:hover,
+  .link:hover {
+    color: var(--color-brand-900);
+  }
+
+  .prose-simples ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+  }
+
+  .prose-simples ul > li + li {
+    margin-top: 0.5rem;
+  }
+
+  .prose-simples li::marker {
+    color: var(--color-brand-500);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal { animation: none; opacity: 1; }
-  html { scroll-behavior: auto; }
-}
+  html {
+    scroll-behavior: auto;
+  }
 
-/* ---- Underline flourish on nav ---- */
-.nav-link {
-  position: relative;
-  font-weight: 600;
-  color: var(--color-ink-soft);
-  transition: color 160ms ease;
-}
-
-.nav-link:hover {
-  color: var(--color-forest);
-}
-
-.nav-link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -6px;
-  height: 2px;
-  width: 0;
-  background: var(--color-harvest);
-  transition: width 200ms ease;
-}
-
-.nav-link:hover::after {
-  width: 100%;
-}
-
-/* ---- Scrollbar (webkit) ---- */
-::-webkit-scrollbar { width: 12px; height: 12px; }
-::-webkit-scrollbar-track { background: var(--color-paper-2); }
-::-webkit-scrollbar-thumb {
-  background: var(--color-sage);
-  border-radius: 999px;
-  border: 3px solid var(--color-paper-2);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,5 +1,5 @@
-export const PRIVACY_POLICY_VERSION = "2026-08-04";
-export const COOKIE_POLICY_VERSION = "2026-08-04";
+export const PRIVACY_POLICY_VERSION = "2026-12-07";
+export const COOKIE_POLICY_VERSION = "2026-12-07";
 export const COOKIE_PREFERENCES_KEY = "guava-campo-cookie-consent-v1";
 export const COOKIE_PREFERENCES_EVENT = "guava:open-cookie-preferences";
 

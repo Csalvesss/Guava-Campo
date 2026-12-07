@@ -1,165 +1,105 @@
 /**
- * Static institutional + marketing content for the public site.
- * Grounded in public information about SENAR-SP / FAESP and the
- * Sindicato Rural de São José dos Campos.
- * Contact details marked "editável" should be confirmed by the sindicato.
+ * Textos e contatos do site público.
+ *
+ * WhatsApp, telefone e endereço vêm de variáveis do Netlify, para o
+ * sindicato trocar sem mexer no código. Enquanto não forem informados,
+ * o site não mostra número nenhum (nunca um número de exemplo).
+ *
+ *   NEXT_PUBLIC_SINDICATO_WHATSAPP  ex.: 5512999999999 (com 55 e DDD)
+ *   NEXT_PUBLIC_SINDICATO_TELEFONE  ex.: (12) 3333-3333
+ *   NEXT_PUBLIC_SINDICATO_ENDERECO  ex.: Rua ..., 100 · Centro · São José dos Campos
  */
+
+import { linkWhatsapp, somenteDigitos } from "./validation";
+
+const whatsappDigitos = somenteDigitos(process.env.NEXT_PUBLIC_SINDICATO_WHATSAPP ?? "");
 
 export const contato = {
   nome: "Sindicato Rural de São José dos Campos",
-  curto: "Sindicato Rural de S.J. dos Campos",
-  sistema: "Sistema FAESP · SENAR-SP · CAESP",
-  regiao: "São José dos Campos e Caçapava · SP",
-  municipio: "São José dos Campos e Caçapava — SP",
-  presidente: "Renato Veneziani",
+  cidade: "São José dos Campos – SP",
   email: "sindicatoruralsjc@gmail.com",
-  telefone: "(12) 3922-0000", // editável
-  whatsapp: "https://wa.me/5512999999999", // editável
-  endereco: "São José dos Campos · Vale do Paraíba · SP", // editável
-  horario: "Seg. a Sex., 8h às 17h",
-  instagram: "@sindicatoruralsjc", // editável
+  horario: "Segunda a sexta, das 8h às 17h",
+  telefone: process.env.NEXT_PUBLIC_SINDICATO_TELEFONE?.trim() || null,
+  endereco: process.env.NEXT_PUBLIC_SINDICATO_ENDERECO?.trim() || null,
+  /** Só dígitos, com 55 e DDD. Nulo até o sindicato informar. */
+  whatsapp: whatsappDigitos.length >= 12 ? whatsappDigitos : null,
 };
 
-export type IconKey =
-  | "sprout"
-  | "cow"
-  | "milk"
-  | "drone"
-  | "leaf"
-  | "bee"
-  | "shield"
-  | "chart";
+/** Link do WhatsApp do sindicato com mensagem pronta, ou null se o número não foi configurado. */
+export function linkWhatsappSindicato(
+  mensagem = "Olá! Vim pelo site dos cursos do SENAR e preciso de ajuda.",
+): string | null {
+  return contato.whatsapp ? linkWhatsapp(contato.whatsapp, mensagem) : null;
+}
 
-/** Eixos temáticos SENAR-SP com cursos mobilizados pelo sindicato. */
-export const eixos: {
-  icon: IconKey;
-  nome: string;
-  descricao: string;
-}[] = [
-  { icon: "sprout", nome: "Fruticultura", descricao: "Goiaba, citros e frutas do Vale, do manejo à colheita." },
-  { icon: "cow", nome: "Pecuária de Corte", descricao: "Manejo, nutrição e ganho de peso do rebanho." },
-  { icon: "milk", nome: "Pecuária de Leite", descricao: "Ordenha higiênica e qualidade do leite." },
-  { icon: "drone", nome: "Mecanização Agrícola", descricao: "Máquinas, implementos e pulverização com drones." },
-  { icon: "leaf", nome: "Olericultura", descricao: "Produção de hortaliças e acesso a mercados." },
-  { icon: "bee", nome: "Apicultura", descricao: "Produção de mel e renda para a família rural." },
-  { icon: "shield", nome: "Segurança do Trabalho", descricao: "NR-31 e operação segura no campo." },
-  { icon: "chart", nome: "Gestão e Empreendedorismo", descricao: "Custos, planejamento e o Empresário Rural." },
+/** Cidades vizinhas para sugerir no campo "Cidade onde mora". */
+export const cidadesDaRegiao = [
+  "São José dos Campos",
+  "Jacareí",
+  "Caçapava",
+  "Taubaté",
+  "Monteiro Lobato",
+  "Paraibuna",
+  "Jambeiro",
+  "Igaratá",
+  "Santa Branca",
+  "Santo Antônio do Pinhal",
 ];
 
-/** Passo a passo do aluno. */
-export const passos: { numero: string; titulo: string; texto: string; icon: string }[] = [
+export const passos: { titulo: string; texto: string }[] = [
   {
-    numero: "01",
     titulo: "Escolha o curso",
-    texto: "Veja as turmas abertas do SENAR mobilizadas pelo sindicato e o eixo que combina com a sua propriedade.",
-    icon: "search",
+    texto: "Veja a data, o lugar e quantas vagas ainda têm.",
   },
   {
-    numero: "02",
-    titulo: "Entre na área do aluno",
-    texto: "Acesse com seu CPF, confira o histórico e solicite a vaga usando os dados do seu cadastro.",
-    icon: "clipboard",
+    titulo: "Preencha seus dados",
+    texto: "Nome, CPF, data de nascimento e WhatsApp. Não precisa de senha.",
   },
   {
-    numero: "03",
-    titulo: "Confirmação e grupo",
-    texto: "Ao confirmar a vaga, o sindicato libera o grupo de WhatsApp da turma com datas, local e materiais.",
-    icon: "message",
-  },
-  {
-    numero: "04",
-    titulo: "Certificado",
-    texto: "Com 80% de frequência e aprovação do instrutor, o certificado SENAR fica disponível para download.",
-    icon: "badge",
+    titulo: "Receba a confirmação",
+    texto: "O sindicato confirma sua vaga pelo WhatsApp e passa os detalhes da turma.",
   },
 ];
 
-/** Diferenciais do portal (argumento de venda para outros sindicatos). */
-export const diferenciais: { titulo: string; texto: string; icon: string }[] = [
-  {
-    titulo: "Fila por prioridade automática",
-    texto: "Produtor, familiar, colaborador e público geral entram na ordem certa, seguindo as regras do SENAR.",
-    icon: "list",
-  },
-  {
-    titulo: "Trava de curso único por CPF",
-    texto: "O sistema evita inscrição duplicada e curso repetido, protegendo a prestação de contas.",
-    icon: "lock",
-  },
-  {
-    titulo: "Grupos de turma no WhatsApp",
-    texto: "Cada turma confirmada ganha um grupo liberado só para quem foi aprovado.",
-    icon: "message",
-  },
-  {
-    titulo: "Frequência e certificado digital",
-    texto: "Lista de presença, aprovação do instrutor e certificado com código de validação pública.",
-    icon: "badge",
-  },
-  {
-    titulo: "Painel de gestão do sindicato",
-    texto: "Turmas, vagas, documentação e indicadores em um só lugar, prontos para o dia a dia da equipe.",
-    icon: "dashboard",
-  },
-  {
-    titulo: "Relatórios de prestação de contas",
-    texto: "Dados organizados por turma e supervisor para a prestação ao SENAR-SP em poucos cliques.",
-    icon: "report",
-  },
-];
-
-/** Depoimentos ilustrativos (representativos do público-alvo). */
-export const depoimentos: { nome: string; papel: string; texto: string }[] = [
-  {
-    nome: "Marina Costa",
-    papel: "Produtora de goiaba · Sítio Santa Rita",
-    texto:
-      "Fiz a pré-inscrição do celular, no meio da lida. Em dois dias já estava no grupo da turma com todas as datas. Muito mais fácil do que ir até a cidade.",
-  },
-  {
-    nome: "João Marcos Silva",
-    papel: "Pecuarista familiar · Fazenda Boa Vista",
-    texto:
-      "O certificado saiu direto no portal, com código pra validar. Ajudou demais na hora de comprovar a capacitação da equipe.",
-  },
-  {
-    nome: "Equipe de mobilização",
-    papel: "Sindicato Rural de São José dos Campos",
-    texto:
-      "Antes controlávamos tudo no caderno e no grupo. Agora a fila já vem por prioridade e a frequência fica registrada. Sobra tempo pra ir a campo.",
-  },
-];
-
-/** Perguntas frequentes. */
 export const faq: { pergunta: string; resposta: string }[] = [
   {
-    pergunta: "Os cursos são pagos?",
+    pergunta: "Quanto custa?",
     resposta:
-      "Não. Os cursos de Formação Profissional Rural e de Promoção Social do SENAR são gratuitos para o público-alvo, custeados pela contribuição do setor agropecuário. O sindicato apenas mobiliza e organiza as turmas.",
+      "Nada. Os cursos do SENAR-SP são gratuitos para quem trabalha no campo e para a família. O sindicato organiza as turmas aqui em São José dos Campos.",
   },
   {
-    pergunta: "Quem pode participar?",
+    pergunta: "Quem pode fazer os cursos?",
     resposta:
-      "Prioritariamente produtores rurais, trabalhadores rurais e seus familiares. Vagas remanescentes podem ser abertas ao público geral, conforme cada turma. A fila segue a prioridade definida pelo SENAR.",
+      "Produtor rural, trabalhador rural e familiares deles. Na inscrição você marca em qual desses grupos se encaixa.",
   },
   {
-    pergunta: "Preciso ser associado ao sindicato?",
+    pergunta: "Preciso criar conta ou senha?",
     resposta:
-      "Não é obrigatório para se inscrever. Ser associado ajuda o sindicato a manter a mobilização e pode dar prioridade em algumas ações.",
+      "Não. Você só informa nome, CPF, data de nascimento e WhatsApp. Para ver suas inscrições depois, basta o CPF e a data de nascimento.",
+  },
+  {
+    pergunta: "Como sei se minha vaga foi confirmada?",
+    resposta:
+      "O sindicato avisa pelo WhatsApp. Você também pode ver a situação a qualquer hora em “Minhas inscrições”.",
+  },
+  {
+    pergunta: "Preciso ir em todas as aulas?",
+    resposta:
+      "Sim. Para receber o certificado do SENAR é preciso estar presente em todos os períodos do curso, de manhã e de tarde.",
   },
   {
     pergunta: "Como recebo o certificado?",
     resposta:
-      "Com frequência mínima de 80% dos encontros e aprovação do instrutor, o certificado SENAR é liberado na sua área do aluno, com código para validação pública.",
-  },
-  {
-    pergunta: "Onde acontecem as aulas?",
-    resposta:
-      "Na sede do Sindicato Rural, em propriedades parceiras e em bairros rurais de São José dos Campos e Caçapava, sempre de forma presencial.",
+      "Quando o certificado fica pronto, ele aparece em “Minhas inscrições” para baixar no celular. O sindicato também avisa.",
   },
   {
     pergunta: "Posso fazer o mesmo curso de novo?",
     resposta:
-      "Cada CPF realiza um curso uma única vez. O portal também bloqueia inscrições em turmas que tenham aula no mesmo dia de outra inscrição ativa.",
+      "Não. Cada pessoa faz o mesmo curso uma vez só. Também não dá para se inscrever em duas turmas com aula no mesmo dia.",
+  },
+  {
+    pergunta: "Não consigo me inscrever pelo celular. E agora?",
+    resposta:
+      "Sem problema. Fale com o sindicato pelo WhatsApp ou vá até a sede: a equipe faz a inscrição para você.",
   },
 ];

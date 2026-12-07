@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { BarChart3, Cookie, ShieldCheck, X } from "lucide-react";
+import { X } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
   COOKIE_PREFERENCES_EVENT,
@@ -15,7 +15,7 @@ async function updateAnalytics(enabled: boolean) {
     const { setAnalyticsEnabled } = await import("@/lib/firebase");
     await setAnalyticsEnabled(enabled);
   } catch {
-    // Analytics is optional and must never block the site.
+    // A contagem de visitas é opcional e nunca pode travar o site.
   }
 }
 
@@ -65,84 +65,73 @@ export function CookieConsent() {
   if (preferences === undefined || !open) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[100] p-3 sm:p-5" aria-live="polite">
+    <div className="fixed inset-x-0 bottom-0 z-[100] p-3 sm:p-5 print:hidden">
       <section
         role="dialog"
         aria-modal="false"
-        aria-labelledby="cookie-title"
-        className="mx-auto max-w-5xl rounded-lg border border-line bg-cream p-5 shadow-[0_20px_60px_rgba(15,54,41,0.22)] sm:p-6"
+        aria-labelledby="cookie-titulo"
+        aria-describedby="cookie-texto"
+        className="mx-auto max-w-3xl rounded-[1.25rem] bg-white p-5 shadow-[var(--shadow-pop)] sm:p-6"
       >
-        <div className="flex items-start gap-4">
-          <span className="hidden size-11 shrink-0 place-items-center rounded-lg bg-forest/10 text-forest sm:grid">
-            <Cookie className="size-5" aria-hidden />
-          </span>
-          <div className="min-w-0 flex-1">
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <h2 id="cookie-title" className="font-display text-2xl font-semibold text-pine">
-                  {customizing ? "Preferências de cookies" : "Sua privacidade importa"}
-                </h2>
-                <p className="mt-2 max-w-3xl text-sm leading-relaxed text-ink-soft">
-                  Usamos armazenamento necessário para manter o acesso e as inscrições. Cookies de análise só são ativados com a sua escolha e ajudam a melhorar o portal.
-                </p>
-              </div>
-              {preferences ? (
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  className="grid size-9 shrink-0 place-items-center rounded-lg text-ink-soft hover:bg-paper-2 hover:text-pine"
-                  aria-label="Fechar preferências de cookies"
-                >
-                  <X className="size-4" aria-hidden />
-                </button>
-              ) : null}
-            </div>
+        <div className="flex items-start justify-between gap-4">
+          <h2 id="cookie-titulo" className="text-xl sm:text-2xl">
+            {customizing ? "Escolha os cookies" : "Cookies neste site"}
+          </h2>
+          {preferences ? (
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              className="-mt-1 -mr-1 grid size-11 shrink-0 place-items-center rounded-xl text-ink-3 hover:bg-canvas hover:text-ink"
+              aria-label="Fechar"
+            >
+              <X className="size-5" aria-hidden />
+            </button>
+          ) : null}
+        </div>
+        <p id="cookie-texto" className="mt-2 text-ink-2">
+          Guardamos no seu aparelho só o necessário para o site funcionar. Se você deixar, também contamos as visitas, sem
+          saber quem é você, para melhorar o site.{" "}
+          <Link href="/politica-de-cookies" className="link">
+            Saiba mais
+          </Link>
+        </p>
 
-            {customizing ? (
-              <div className="mt-5 grid gap-3 sm:grid-cols-2">
-                <div className="flex items-start gap-3 rounded-lg border border-line p-4">
-                  <ShieldCheck className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden />
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <p className="font-semibold text-pine">Necessários</p>
-                      <span className="text-xs font-semibold text-moss">Sempre ativos</span>
-                    </div>
-                    <p className="mt-1 text-sm leading-relaxed text-ink-soft">Mantêm sua sessão, preferências e recursos essenciais do portal.</p>
-                  </div>
-                </div>
-                <label className="flex cursor-pointer items-start gap-3 rounded-lg border border-line p-4">
-                  <BarChart3 className="mt-0.5 size-5 shrink-0 text-forest" aria-hidden />
-                  <span className="min-w-0 flex-1">
-                    <span className="flex items-center justify-between gap-3">
-                      <span className="font-semibold text-pine">Análise de uso</span>
-                      <input
-                        type="checkbox"
-                        checked={analytics}
-                        onChange={(event) => setAnalytics(event.target.checked)}
-                        className="size-4 accent-forest"
-                      />
-                    </span>
-                    <span className="mt-1 block text-sm leading-relaxed text-ink-soft">Mede visitas e navegação de forma agregada para melhorar a experiência.</span>
-                  </span>
-                </label>
-              </div>
-            ) : null}
-
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <p className="text-xs leading-relaxed text-ink-soft">
-                Saiba mais na <Link href="/politica-de-privacidade" className="font-semibold text-forest underline underline-offset-2">Política de Privacidade</Link> e na <Link href="/politica-de-cookies" className="font-semibold text-forest underline underline-offset-2">Política de Cookies</Link>.
+        {customizing ? (
+          <div className="mt-4 grid gap-2.5">
+            <div className="rounded-2xl bg-canvas p-4">
+              <p className="flex flex-wrap items-baseline gap-x-3">
+                <strong className="text-ink">Necessários</strong>
+                <span className="status text-[0.9375rem] text-brand-700">Sempre ligados</span>
               </p>
-              <div className="flex shrink-0 flex-col-reverse gap-2 sm:flex-row">
-                {!customizing ? (
-                  <button type="button" onClick={() => setCustomizing(true)} className="btn btn-light text-sm">Configurar</button>
-                ) : null}
-                <button type="button" onClick={() => save(false)} className="btn btn-light text-sm">Somente necessários</button>
-                <button type="button" onClick={() => save(customizing ? analytics : true)} className="btn btn-primary text-sm">
-                  {customizing ? "Salvar preferências" : "Aceitar todos"}
-                </button>
-              </div>
+              <p className="hint mt-1">Mantêm o acesso às suas inscrições e lembram a sua escolha.</p>
             </div>
+            <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-canvas p-4">
+              <input
+                type="checkbox"
+                checked={analytics}
+                onChange={(event) => setAnalytics(event.target.checked)}
+                className="mt-0.5 size-6 shrink-0 accent-brand-600"
+              />
+              <span>
+                <strong className="block text-ink">Contagem de visitas</strong>
+                <span className="hint block">Conta as visitas de forma anônima, para melhorar o site.</span>
+              </span>
+            </label>
           </div>
+        ) : null}
+
+        <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+          <button type="button" onClick={() => save(customizing ? analytics : true)} className="btn btn-primary">
+            {customizing ? "Salvar escolha" : "Aceitar"}
+          </button>
+          <button type="button" onClick={() => save(false)} className="btn btn-secondary">
+            Só o necessário
+          </button>
+          {!customizing ? (
+            <button type="button" onClick={() => setCustomizing(true)} className="btn btn-ghost">
+              Escolher
+            </button>
+          ) : null}
         </div>
       </section>
     </div>
