@@ -57,6 +57,24 @@
     scroll-padding-top: 5.5rem;
   }
 
+  /* No celular, a barra fixa do WhatsApp ocupa o rodapé da tela: o campo em foco não pode ficar atrás dela. */
+  @media (max-width: 639px) {
+    html {
+      scroll-padding-bottom: 5rem;
+    }
+  }
+
+  /* Toque imediato, sem a espera do zoom por toque duplo. */
+  a,
+  button,
+  input,
+  label,
+  select,
+  summary,
+  textarea {
+    touch-action: manipulation;
+  }
+
   body {
     min-height: 100dvh;
     background-color: var(--color-canvas);

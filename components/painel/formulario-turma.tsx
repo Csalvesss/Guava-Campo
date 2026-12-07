@@ -402,7 +402,7 @@ export function FormularioDeTurma({ turma }: { turma?: Turma }) {
                 className="input"
                 inputMode="url"
                 value={v.whatsappGrupoUrl}
-                placeholder="https://chat.whatsapp.com/..."
+                placeholder="https://chat.whatsapp.com/…"
                 onChange={(e) => mudar("whatsappGrupoUrl", e.target.value)}
               />
             )}
@@ -436,7 +436,7 @@ export function FormularioDeTurma({ turma }: { turma?: Turma }) {
                 className="input"
                 inputMode="url"
                 value={v.mapsUrl}
-                placeholder="https://maps.app.goo.gl/..."
+                placeholder="https://maps.app.goo.gl/…"
                 onChange={(e) => mudar("mapsUrl", e.target.value)}
               />
             )}
