@@ -42,7 +42,7 @@ function Passo({
       <Icone
         role="img"
         className={`mt-0.5 size-6 shrink-0 ${estado === "feito" ? "text-brand-600" : "text-line-2"}`}
-        aria-label={estado === "feito" ? "Feito" : estado === "no-sicp" ? "Fazer no SICP" : "Falta fazer"}
+        aria-label={estado === "feito" ? "Feito" : estado === "no-sicp" ? "Pendente no SICP" : "Pendente"}
       />
       <div className="min-w-0 flex-1">
         <p className="font-bold text-ink">
@@ -98,10 +98,10 @@ export function AbaPrestacao({
   if (!prazo) {
     const motivo =
       turma.status === "cancelada"
-        ? "Turma cancelada: não tem prestação de contas."
+        ? "Turma cancelada: não há prestação de contas."
         : dias.length === 0
-          ? "Coloque os dias de aula para o painel calcular o prazo."
-          : "A prestação de contas começa quando o SENAR aprova a turma e as aulas acontecem. Mude a situação para Confirmada em “Editar turma”.";
+          ? "Cadastre os dias de aula para o cálculo do prazo."
+          : "A prestação de contas é iniciada após a aprovação da turma pelo SENAR e a realização das aulas. Altere a situação para Confirmada em “Editar turma”.";
     return (
       <div className="card p-5 sm:p-6">
         <p className="text-ink-2">{motivo}</p>
@@ -127,7 +127,7 @@ export function AbaPrestacao({
               ) : terminou ? (
                 <Status tom={situacao.tom}>{situacao.texto}</Status>
               ) : (
-                <Status tom="cinza">O prazo começa a contar depois do último dia</Status>
+                <Status tom="cinza">O prazo é contado a partir do último dia de aula</Status>
               )}
             </div>
           </div>
@@ -145,8 +145,8 @@ export function AbaPrestacao({
         </div>
         {prazo.situacao === "vencido" ? (
           <Mensagem tom="erro" titulo="Prazo vencido" className="mt-5">
-            Enquanto a prestação não for enviada, o SICP bloqueia o sindicato: não cadastra participante, não envia proposta e não
-            recebe recurso.
+            Enquanto a prestação não for enviada, o SICP bloqueia o Sindicato: não é possível cadastrar participantes, enviar
+            propostas ou receber recursos.
           </Mensagem>
         ) : null}
         <MensagemDeFalha falha={falha} className="mt-4" />
@@ -173,7 +173,7 @@ export function AbaPrestacao({
         <h3 id="passos" className="text-xl">
           Passo a passo
         </h3>
-        <p className="hint mt-1">Na ordem que o SICP pede: primeiro o quadro de frequência, depois a prestação.</p>
+        <p className="hint mt-1">Na ordem exigida pelo SICP: primeiro o quadro de frequência, depois a prestação.</p>
         <ol className="card mt-3 divide-y divide-line overflow-hidden">
           <Passo
             numero={1}

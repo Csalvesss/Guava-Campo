@@ -107,7 +107,7 @@ describe("pendências da tela inicial", () => {
     expect(porId.get("pendentes-demo-horta")?.titulo).toBe("3 inscrições para confirmar");
     expect(porId.get("minimo-demo-horta")).toMatchObject({
       titulo: "Faltam 4 inscritos para o mínimo",
-      texto: "Horticultura orgânica, começa em 14 dias.",
+      texto: "Horticultura orgânica, início em 14 dias.",
     });
     // Motosserra terminou em 29/11: prazo em 19/12, ainda com folga.
     expect(porId.get("prestacao-demo-motosserra")).toMatchObject({
@@ -125,7 +125,7 @@ describe("pendências da tela inicial", () => {
       id: "prestacao-demo-motosserra",
       tom: "vermelho",
       titulo: "Prestação de contas vencida",
-      texto: "Operação segura de motosserra. O prazo era 19/12/2026 e o SICP fica bloqueado até enviar.",
+      texto: "Operação segura de motosserra. O prazo venceu em 19/12/2026; o SICP permanece bloqueado até o envio.",
     });
   });
 
@@ -140,7 +140,7 @@ describe("pendências da tela inicial", () => {
     const estado = estadoDeTeste();
     inscricaoDe(estado, "demo-nr31", "Pedro Henrique Gomes").status = "desistente";
     const lista = pendencias(estado.turmas, estado.inscricoes, HOJE);
-    expect(lista.find((p) => p.id === "espera-demo-nr31")?.titulo).toBe("Abriu vaga e há 1 pessoa na lista de espera");
+    expect(lista.find((p) => p.id === "espera-demo-nr31")?.titulo).toBe("Vaga disponível e 1 pessoa na lista de espera");
   });
 
   it("turma cancelada não gera pendência", () => {
@@ -211,30 +211,33 @@ describe("mensagem de WhatsApp para o aluno", () => {
     const jose = inscricaoDe(estado, "demo-horta", "José Carlos Pereira");
     expect(mensagemParaAluno(jose, turma)).toBe(
       [
-        "Olá, José! Aqui é do Sindicato Rural de São José dos Campos.",
+        "Olá, José. Esta é uma mensagem do Sindicato Rural de São José dos Campos.",
         "Sua vaga no curso Horticultura orgânica está confirmada.",
         "Datas: 21, 22 e 23 de dezembro, das 8h às 17h.",
         "Local: Sede do Sindicato Rural, Rua Exemplo, 100 · Centro · São José dos Campos.",
-        "Entre no grupo da turma: https://chat.whatsapp.com/exemplo-horta",
-        "Para receber o certificado é preciso estar em todas as aulas, de manhã e de tarde.",
+        "Grupo da turma: https://chat.whatsapp.com/exemplo-horta",
+        "Para receber o certificado, é obrigatória a presença em todas as aulas, nos períodos da manhã e da tarde.",
       ].join("\n"),
     );
   });
 
-  it("inscrição recebida, lista de espera e certificado pronto", () => {
+  it("inscrição recebida, lista de espera e certificado disponível", () => {
     const estado = estadoDeTeste();
     const maria = inscricaoDe(estado, "demo-horta", "Maria Aparecida dos Santos");
     const rosa = inscricaoDe(estado, "demo-nr31", "Rosa Maria Oliveira");
     const antonio = inscricaoDe(estado, "demo-motosserra", "Antônio Ribeiro da Silva");
-    const assinatura = "Aqui é do Sindicato Rural de São José dos Campos.";
+    const assinatura = "Esta é uma mensagem do Sindicato Rural de São José dos Campos.";
     expect(mensagemParaAluno(maria, turmaDe(estado, "demo-horta"))).toBe(
-      `Olá, Maria! ${assinatura} Recebemos sua inscrição no curso Horticultura orgânica (21, 22 e 23 de dezembro). Logo confirmamos a sua vaga por aqui.`,
+      `Olá, Maria. ${assinatura} Recebemos sua inscrição no curso Horticultura orgânica (21, 22 e 23 de dezembro). A confirmação da vaga será enviada por este canal.`,
     );
     expect(mensagemParaAluno(rosa, turmaDe(estado, "demo-nr31"))).toBe(
-      `Olá, Rosa! ${assinatura} A turma do curso NR 31.8 · Aplicação segura de agrotóxicos está cheia e você está na lista de espera. Se abrir vaga, avisamos por aqui.`,
+      `Olá, Rosa. ${assinatura} As vagas do curso NR 31.8 · Aplicação segura de agrotóxicos estão preenchidas e sua inscrição está na lista de espera. Em caso de desistência, entraremos em contato por este canal.`,
     );
     expect(mensagemParaAluno(antonio, turmaDe(estado, "demo-motosserra"), "https://guavacampo.netlify.app")).toBe(
-      `Olá, Antônio! ${assinatura} Seu certificado do curso Operação segura de motosserra está pronto. Para baixar: https://guavacampo.netlify.app/minhas-inscricoes`,
+      `Olá, Antônio. ${assinatura} Seu certificado do curso Operação segura de motosserra está disponível. Para fazer o download, acesse https://guavacampo.netlify.app/minhas-inscricoes.`,
+    );
+    expect(mensagemParaAluno(antonio, turmaDe(estado, "demo-motosserra"))).toBe(
+      `Olá, Antônio. ${assinatura} Seu certificado do curso Operação segura de motosserra está disponível. O download pode ser feito no site, em “Minhas inscrições”.`,
     );
   });
 });

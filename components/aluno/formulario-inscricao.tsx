@@ -48,26 +48,26 @@ function erroDoCampo(campo: Campo, v: Valores): string | null {
   switch (campo) {
     case "nome":
       if (normalizarNome(v.nome)) return null;
-      return v.nome.trim() ? "Escreva o nome completo, com sobrenome." : "Escreva seu nome completo.";
+      return v.nome.trim() ? "Informe o nome completo, com sobrenome." : "Informe o nome completo.";
     case "cpf": {
       const d = somenteDigitos(v.cpf);
-      if (!d) return "Escreva seu CPF.";
-      if (d.length < 11) return "O CPF tem 11 números.";
-      return cpfValido(d) ? null : "Este CPF não existe. Confira os números.";
+      if (!d) return "Informe o CPF.";
+      if (d.length < 11) return "O CPF deve ter 11 dígitos.";
+      return cpfValido(d) ? null : "CPF inválido. Verifique os números informados.";
     }
     case "dataNascimento":
-      if (!v.dataNascimento) return "Escreva sua data de nascimento.";
-      if (!/^\d{2}\/\d{2}\/\d{4}$/.test(v.dataNascimento)) return "Escreva assim: 15/03/1980.";
-      return parseDataNascimento(v.dataNascimento) ? null : "Confira a data de nascimento.";
+      if (!v.dataNascimento) return "Informe a data de nascimento.";
+      if (!/^\d{2}\/\d{2}\/\d{4}$/.test(v.dataNascimento)) return "Use o formato dd/mm/aaaa, por exemplo 15/03/1980.";
+      return parseDataNascimento(v.dataNascimento) ? null : "Data de nascimento inválida.";
     case "telefone":
-      if (!somenteDigitos(v.telefone)) return "Escreva seu WhatsApp com DDD.";
-      return normalizarTelefone(v.telefone) ? null : "Confira o número. Exemplo: (12) 99999-9999.";
+      if (!somenteDigitos(v.telefone)) return "Informe o telefone com DDD.";
+      return normalizarTelefone(v.telefone) ? null : "Telefone inválido. Exemplo: (12) 99999-9999.";
     case "categoria":
-      return v.categoria ? null : "Escolha uma das opções.";
+      return v.categoria ? null : "Selecione uma das opções.";
     case "municipio":
-      return v.municipio.trim().length >= 2 ? null : "Escreva a cidade onde você mora.";
+      return v.municipio.trim().length >= 2 ? null : "Informe o município de residência.";
     case "aceitePrivacidade":
-      return v.aceitePrivacidade ? null : "Para continuar, marque que você concorda.";
+      return v.aceitePrivacidade ? null : "Para concluir a inscrição, é necessário aceitar a Política de Privacidade.";
   }
 }
 
@@ -92,7 +92,7 @@ export function FormularioInscricao({ turma, cidades }: { turma: TurmaPublica; c
   const elementos = useRef<Partial<Record<Campo, HTMLElement | null>>>({});
 
   const cheia = turma.vagasRestantes <= 0;
-  const zap = linkWhatsappSindicato(`Olá! Quero ajuda para me inscrever no curso "${turma.cursoNome}".`);
+  const zap = linkWhatsappSindicato(`Olá! Gostaria de ajuda com a inscrição no curso "${turma.cursoNome}".`);
 
   if (feita) return <Confirmacao feita={feita} />;
 
@@ -178,23 +178,23 @@ export function FormularioInscricao({ turma, cidades }: { turma: TurmaPublica; c
 
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_23rem] lg:items-start lg:gap-10">
-      <aside className="hidden lg:sticky lg:top-24 lg:order-2 lg:block" aria-label="Curso escolhido">
+      <aside className="hidden lg:sticky lg:top-24 lg:order-2 lg:block" aria-label="Curso selecionado">
         <ResumoTurma turma={turma} />
       </aside>
 
       <form onSubmit={enviar} noValidate className="card p-5 sm:p-8 lg:order-1">
-        <h1 className="text-[1.75rem] sm:text-[2rem]">{cheia ? "Entrar na lista de espera" : "Faça sua inscrição"}</h1>
+        <h1 className="text-[1.75rem] sm:text-[2rem]">{cheia ? "Inscrição na lista de espera" : "Ficha de inscrição"}</h1>
         <p className="mt-1 text-lg text-ink-2 sm:mt-2">
           {cheia
-            ? "A turma está cheia. Se abrir vaga, o sindicato chama você pelo WhatsApp."
-            : "Leva 2 minutos. Não precisa de senha."}
+            ? "As vagas desta turma estão preenchidas. Em caso de desistência, o Sindicato Rural entra em contato pelo WhatsApp informado."
+            : "Preencha os dados abaixo. Todos os campos são obrigatórios."}
         </p>
         <ResumoCompacto turma={turma} />
 
         {tentouEnviar && ORDEM.some((c) => erro(c)) ? (
           <p role="alert" className="mt-6 flex gap-3 rounded-2xl bg-red-50 p-4 font-semibold text-red-800">
             <AlertCircle className="mt-0.5 size-5 shrink-0" aria-hidden />
-            Confira os campos marcados em vermelho.
+            Corrija os campos indicados para concluir a inscrição.
           </p>
         ) : null}
 
@@ -265,8 +265,8 @@ export function FormularioInscricao({ turma, cidades }: { turma: TurmaPublica; c
 
           <Campo
             id={`${uid}-tel`}
-            rotulo="WhatsApp"
-            dica="O sindicato vai confirmar sua vaga por este número."
+            rotulo="Telefone (WhatsApp)"
+            dica="Número utilizado pelo Sindicato Rural para confirmar a vaga e enviar as orientações da turma."
             idDica={ids("telefone").dica}
             erro={erro("telefone")}
             idErro={ids("telefone").erro}
@@ -291,7 +291,7 @@ export function FormularioInscricao({ turma, cidades }: { turma: TurmaPublica; c
           </Campo>
 
           <fieldset aria-describedby={erro("categoria") ? ids("categoria").erro : undefined}>
-            <legend className="label">Você é</legend>
+            <legend className="label">Categoria</legend>
             <div className="grid gap-3">
               {CATEGORIAS.map((c, i) => {
                 const marcado = valores.categoria === c;
@@ -331,7 +331,7 @@ export function FormularioInscricao({ turma, cidades }: { turma: TurmaPublica; c
             {erro("categoria") ? <MensagemErro id={ids("categoria").erro}>{erro("categoria")}</MensagemErro> : null}
           </fieldset>
 
-          <Campo id={`${uid}-cidade`} rotulo="Cidade onde mora" erro={erro("municipio")} idErro={ids("municipio").erro}>
+          <Campo id={`${uid}-cidade`} rotulo="Município de residência" erro={erro("municipio")} idErro={ids("municipio").erro}>
             <input
               ref={(el) => {
                 elementos.current.municipio = el;
@@ -388,10 +388,11 @@ export function FormularioInscricao({ turma, cidades }: { turma: TurmaPublica; c
                 aria-describedby={erro("aceitePrivacidade") ? ids("aceitePrivacidade").erro : undefined}
               />
               <span className="text-ink-2">
-                Concordo que o sindicato use meus dados para esta inscrição e para falar comigo sobre os cursos.{" "}
+                Declaro que li e concordo com a{" "}
                 <a href="/politica-de-privacidade" target="_blank" className="link">
-                  Ler a política de privacidade
-                </a>
+                  Política de Privacidade
+                </a>{" "}
+                e autorizo o uso dos meus dados para a inscrição e para o contato do Sindicato Rural sobre os cursos.
               </span>
             </label>
             {erro("aceitePrivacidade") ? (
@@ -411,13 +412,13 @@ export function FormularioInscricao({ turma, cidades }: { turma: TurmaPublica; c
               <div className="mt-4 flex flex-col gap-2 sm:flex-row">
                 {falha.status === 409 ? (
                   <Link href="/minhas-inscricoes" className="btn btn-secondary">
-                    Ver minhas inscrições
+                    Consultar minhas inscrições
                   </Link>
                 ) : null}
                 {zap ? (
                   <a href={zap} target="_blank" rel="noopener noreferrer" className="btn btn-zap">
                     <MessageCircle className="size-5" aria-hidden />
-                    Falar com o sindicato
+                    Falar com o Sindicato
                   </a>
                 ) : null}
               </div>
@@ -436,15 +437,15 @@ export function FormularioInscricao({ turma, cidades }: { turma: TurmaPublica; c
           )}
         </button>
 
-        <p className="mt-4 flex items-start justify-center gap-2 text-center text-[0.9375rem] text-ink-3">
-          <ShieldCheck className="mt-0.5 size-4 shrink-0 text-brand-600" aria-hidden />
-          Seus dados ficam só com o sindicato e o SENAR-SP.
+        <p className="mt-4 flex items-center justify-center gap-2 text-[0.9375rem] text-ink-3">
+          <ShieldCheck className="size-4 shrink-0 text-brand-600" aria-hidden />
+          Dados pessoais tratados conforme a LGPD.
         </p>
         {zap ? (
           <p className="mt-2 text-center text-[0.9375rem] text-ink-3">
-            Com dificuldade?{" "}
-            <a href={zap} target="_blank" rel="noopener noreferrer" className="link">
-              Peça ajuda no WhatsApp
+            Precisa de ajuda com a inscrição?{" "}
+            <a href={zap} target="_blank" rel="noopener noreferrer" className="link whitespace-nowrap">
+              Atendimento pelo WhatsApp
             </a>
           </p>
         ) : null}
@@ -519,7 +520,7 @@ export function ResumoTurma({ turma }: { turma: TurmaPublica }) {
       <div className="flex gap-4">
         <CalendarioInicio turma={turma} />
         <div className="min-w-0">
-          <p className="text-[0.9375rem] font-semibold text-ink-3">Curso escolhido</p>
+          <p className="text-[0.9375rem] font-semibold text-ink-3">Curso selecionado</p>
           <h2 className="mt-0.5 text-xl">{turma.cursoNome}</h2>
           <div className="mt-2">
             <SeloVagas vagas={turma.vagasRestantes} />
@@ -542,7 +543,6 @@ const visualDoStatus = {
 function Confirmacao({ feita }: { feita: InscricaoFeita }) {
   const visual = visualDoStatus[feita.status as keyof typeof visualDoStatus] ?? visualDoStatus.pendente;
   const { Icone } = visual;
-  const nome = feita.primeiroNome;
 
   return (
     <div className="mx-auto max-w-2xl">
@@ -555,7 +555,6 @@ function Confirmacao({ feita }: { feita: InscricaoFeita }) {
         >
           {feita.titulo}
         </h1>
-        {nome ? <p className="mt-2 text-xl font-bold text-brand-800">Pronto, {nome}!</p> : null}
         <p className="mx-auto mt-3 max-w-lg text-lg text-ink-2">{feita.mensagem}</p>
       </div>
 
@@ -565,13 +564,13 @@ function Confirmacao({ feita }: { feita: InscricaoFeita }) {
 
       <section className="card mt-5 p-6 sm:p-8" aria-labelledby="proximos-passos">
         <h2 id="proximos-passos" className="text-xl">
-          E agora?
+          Próximos passos
         </h2>
         <ol className="mt-4 grid gap-4">
           {[
-            "Fique de olho no WhatsApp: é por lá que o sindicato fala com você.",
-            "Para ver sua inscrição depois, toque em “Minhas inscrições”, no alto da página. Neste celular ela já fica salva.",
-            "Para ganhar o certificado do SENAR, é preciso ir em todas as aulas, de manhã e de tarde.",
+            "Acompanhe as mensagens no WhatsApp informado: a confirmação da vaga e as orientações da turma serão enviadas por esse canal.",
+            "A situação da inscrição pode ser consultada a qualquer momento em “Minhas inscrições”, no topo da página.",
+            "Para receber o certificado do SENAR-SP, é obrigatória a presença em 100% da carga horária, em todos os períodos do curso.",
           ].map((texto, i) => (
             <li key={texto} className="flex gap-3">
               <span className="grid size-8 shrink-0 place-items-center rounded-full bg-brand-600 font-extrabold text-white">
@@ -585,7 +584,7 @@ function Confirmacao({ feita }: { feita: InscricaoFeita }) {
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
         <Link href="/minhas-inscricoes" className="btn btn-primary btn-lg flex-1">
-          Ver minhas inscrições
+          Acompanhar inscrição
         </Link>
         <Link href="/#cursos" className="btn btn-secondary btn-lg flex-1">
           Ver outros cursos

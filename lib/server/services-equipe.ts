@@ -41,7 +41,7 @@ const TIPOS_CURSO: CursoTipo[] = ["FPR", "PromocaoSocial", "Tecnico"];
 const STATUS_TURMA: TurmaStatus[] = ["mobilizacao", "solicitada", "confirmada", "em_andamento", "concluida", "cancelada"];
 const STATUS_INSCRICAO: InscricaoStatus[] = ["pendente", "confirmada", "lista_espera", "concluida", "reprovada", "desistente"];
 
-const invalido = (mensagem: string) => new ErroDeNegocio(400, "Confira os dados", mensagem);
+const invalido = (mensagem: string) => new ErroDeNegocio(400, "Verifique os dados", mensagem);
 
 export async function dadosDoPainel(repo: Repo, modo: ModoSistema): Promise<DadosPainel> {
   const [turmas, inscricoes, alunos, certificados] = await Promise.all([
@@ -271,7 +271,7 @@ export async function inscreverPelaEquipe(repo: Repo, corpo: unknown, hoje = new
   const entrada = (corpo && typeof corpo === "object" ? corpo : {}) as Record<string, unknown>;
   const validacao = validarDadosAluno(entrada, { nascimentoObrigatorio: false, hoje });
   if (!validacao.dados) {
-    throw new ErroDeNegocio(400, "Confira os dados", validacao.erros.map((e) => e.mensagem).join(" "), validacao.erros);
+    throw new ErroDeNegocio(400, "Verifique os dados", validacao.erros.map((e) => e.mensagem).join(" "), validacao.erros);
   }
   if (entrada.autorizacaoAluno !== true) {
     throw invalido("Confirme que o aluno autorizou o uso dos dados para a inscrição.");
@@ -353,7 +353,7 @@ export async function inscreverPelaEquipe(repo: Repo, corpo: unknown, hoje = new
 export async function cadastrarAluno(repo: Repo, corpo: unknown, hoje = new Date()): Promise<Aluno> {
   const validacao = validarDadosAluno((corpo ?? {}) as Record<string, unknown>, { nascimentoObrigatorio: false, hoje });
   if (!validacao.dados) {
-    throw new ErroDeNegocio(400, "Confira os dados", validacao.erros.map((e) => e.mensagem).join(" "), validacao.erros);
+    throw new ErroDeNegocio(400, "Verifique os dados", validacao.erros.map((e) => e.mensagem).join(" "), validacao.erros);
   }
   const dados = validacao.dados;
   const agora = hoje.toISOString();
@@ -433,9 +433,9 @@ export async function emitirCertificado(repo: Repo, corpo: unknown): Promise<Cer
     const bytes = Buffer.from(base64, "base64");
     const tamanho = bytes.length;
     if (tamanho === 0) throw invalido("O arquivo está vazio.");
-    if (tamanho > TAMANHO_MAXIMO_ARQUIVO) throw invalido("O arquivo passa de 700 KB. Reduza o PDF e tente de novo.");
+    if (tamanho > TAMANHO_MAXIMO_ARQUIVO) throw invalido("O arquivo excede 700 KB. Reduza o tamanho do PDF e tente novamente.");
     if (!assinaturaEsperada.every((byte, i) => bytes[i] === byte)) {
-      throw invalido("Este arquivo não é um PDF, PNG ou JPG de verdade. Confira o arquivo e envie de novo.");
+      throw invalido("O arquivo não é um PDF, PNG ou JPG válido. Verifique o arquivo e envie novamente.");
     }
     const nome = (normalizarTextoCurto(arquivoBruto.nome, 120) ?? "certificado.pdf").replace(/[^\w .()-]/g, "_");
     arquivo = { id: novoId("arq"), nome, mime, base64, tamanho, createdAt: new Date().toISOString() };

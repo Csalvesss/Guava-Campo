@@ -42,16 +42,16 @@ export default async function PaginaInscricao({ params }: Props) {
 
       {turma === "desligado" ? (
         <Aviso
-          titulo="Inscrições pelo site em preparação"
-          texto="Enquanto isso, fale com o sindicato para se inscrever."
+          titulo="Inscrições online em breve"
+          texto="No momento, as inscrições são realizadas diretamente com o Sindicato Rural."
         />
       ) : turma.aceitaInscricao ? (
         <FormularioInscricao turma={turma} cidades={cidadesDaRegiao} />
       ) : (
         <div className="mx-auto grid max-w-2xl gap-5">
           <Aviso
-            titulo="As inscrições desta turma terminaram"
-            texto="Veja os outros cursos abertos ou fale com o sindicato para saber das próximas turmas."
+            titulo="Inscrições encerradas"
+            texto="O período de inscrições desta turma foi encerrado. Consulte os demais cursos ou entre em contato com o Sindicato Rural para informações sobre as próximas turmas."
           />
           <ResumoTurma turma={turma} />
         </div>
@@ -74,7 +74,7 @@ function Aviso({ titulo, texto }: { titulo: string; texto: string }) {
         {zap ? (
           <a href={zap} target="_blank" rel="noopener noreferrer" className="btn btn-zap btn-lg">
             <MessageCircle className="size-6" aria-hidden />
-            Falar com o sindicato
+            Falar com o Sindicato
           </a>
         ) : null}
       </div>

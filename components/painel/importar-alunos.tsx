@@ -28,7 +28,7 @@ export function ImportarAlunos({ aberta, aoFechar }: { aberta: boolean; aoFechar
       aberta={aberta}
       aoFechar={aoFechar}
       titulo="Importar planilha de alunos"
-      descricao="Para trazer a lista que o sindicato já tem, sem digitar de novo."
+      descricao="Importação dos cadastros que o Sindicato já possui, sem necessidade de redigitação."
       larga
     >
       <Importacao aoFechar={aoFechar} />
@@ -59,7 +59,7 @@ function Importacao({ aoFechar }: { aoFechar: () => void }) {
     const tabela = lerCsv(await lerTexto(arquivo));
     if (tabela.length < 2) {
       setPlanilha(null);
-      setErroDeLeitura("A planilha está vazia ou só tem a linha dos títulos.");
+      setErroDeLeitura("A planilha está vazia ou contém apenas a linha de títulos.");
       return;
     }
     setPlanilha(prepararImportacao(tabela, CIDADE_PADRAO));
@@ -81,7 +81,7 @@ function Importacao({ aoFechar }: { aoFechar: () => void }) {
       <div>
         <Mensagem tom={resultado.criados > 0 ? "ok" : "aviso"} titulo={`${resultado.criados} ${resultado.criados === 1 ? "aluno novo" : "alunos novos"}`}>
           {resultado.ignorados > 0 ? `${resultado.ignorados} já estavam cadastrados ou repetidos na planilha. ` : ""}
-          {resultado.invalidos.length > 0 ? `${resultado.invalidos.length} com dados para corrigir.` : ""}
+          {resultado.invalidos.length > 0 ? `${resultado.invalidos.length} com dados a corrigir.` : ""}
         </Mensagem>
         {resultado.invalidos.length > 0 ? (
           <div className="mt-5">
@@ -111,9 +111,9 @@ function Importacao({ aoFechar }: { aoFechar: () => void }) {
   return (
     <div className="space-y-5">
       <ol className="list-decimal space-y-1.5 pl-5 text-ink-2 marker:font-bold marker:text-brand-600">
-        <li>No Excel, deixe uma linha de títulos: Nome, CPF, Nascimento, Telefone, Categoria e Cidade.</li>
+        <li>No Excel, mantenha uma linha de títulos: Nome, CPF, Nascimento, Telefone, Categoria e Cidade.</li>
         <li>Salve como CSV (Arquivo › Salvar como › CSV).</li>
-        <li>Escolha o arquivo aqui. CPF já cadastrado fica como está.</li>
+        <li>Selecione o arquivo. Cadastros com CPF já existente não são alterados.</li>
       </ol>
 
       <div className="flex flex-wrap items-center gap-3">
@@ -143,7 +143,7 @@ function Importacao({ aoFechar }: { aoFechar: () => void }) {
           </p>
           {planilha.faltando.length > 0 ? (
             <Mensagem tom="erro" titulo="Faltam colunas">
-              A planilha precisa ter: {planilha.faltando.map((c) => rotulosImportacao[c]).join(", ")}. Confira os títulos da primeira linha.
+              A planilha precisa ter: {planilha.faltando.map((c) => rotulosImportacao[c]).join(", ")}. Verifique os títulos da primeira linha.
             </Mensagem>
           ) : null}
           {planilha.semCidade && planilha.faltando.length === 0 ? (

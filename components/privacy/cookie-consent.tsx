@@ -15,7 +15,7 @@ async function updateAnalytics(enabled: boolean) {
     const { setAnalyticsEnabled } = await import("@/lib/firebase");
     await setAnalyticsEnabled(enabled);
   } catch {
-    // A contagem de visitas é opcional e nunca pode travar o site.
+    // A medição de audiência é opcional e nunca pode travar o site.
   }
 }
 
@@ -75,7 +75,7 @@ export function CookieConsent() {
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id="cookie-titulo" className="text-xl sm:text-2xl">
-            {customizing ? "Escolha os cookies" : "Cookies neste site"}
+            {customizing ? "Preferências de cookies" : "Uso de cookies"}
           </h2>
           {preferences ? (
             <button
@@ -89,10 +89,11 @@ export function CookieConsent() {
           ) : null}
         </div>
         <p id="cookie-texto" className="mt-2 text-ink-2">
-          Guardamos no seu aparelho só o necessário para o site funcionar. Se você deixar, também contamos as visitas, sem
-          saber quem é você, para melhorar o site.{" "}
+          Utilizamos cookies estritamente necessários ao funcionamento do site e, com o seu consentimento, cookies de
+          medição de audiência (Google Analytics), que geram apenas estatísticas agregadas de navegação. Você pode alterar
+          essa escolha a qualquer momento.{" "}
           <Link href="/politica-de-cookies" className="link">
-            Saiba mais
+            Política de Cookies
           </Link>
         </p>
 
@@ -100,10 +101,13 @@ export function CookieConsent() {
           <div className="mt-4 grid gap-2.5">
             <div className="rounded-2xl bg-canvas p-4">
               <p className="flex flex-wrap items-baseline gap-x-3">
-                <strong className="text-ink">Necessários</strong>
-                <span className="status text-[0.9375rem] text-brand-700">Sempre ligados</span>
+                <strong className="text-ink">Estritamente necessários</strong>
+                <span className="status text-[0.9375rem] text-brand-700">Sempre ativos</span>
               </p>
-              <p className="hint mt-1">Mantêm o acesso às suas inscrições e lembram a sua escolha.</p>
+              <p className="hint mt-1">
+                Garantem o acesso às inscrições neste dispositivo, a autenticação da equipe do Sindicato e o registro das
+                suas preferências. Não podem ser desativados.
+              </p>
             </div>
             <label className="flex cursor-pointer items-start gap-3 rounded-2xl bg-canvas p-4">
               <input
@@ -113,8 +117,11 @@ export function CookieConsent() {
                 className="mt-0.5 size-6 shrink-0 accent-brand-600"
               />
               <span>
-                <strong className="block text-ink">Contagem de visitas</strong>
-                <span className="hint block">Conta as visitas de forma anônima, para melhorar o site.</span>
+                <strong className="block text-ink">Medição de audiência</strong>
+                <span className="hint block">
+                  Google Analytics: estatísticas agregadas de visitas e páginas acessadas. Não utilizamos cookies de
+                  publicidade.
+                </span>
               </span>
             </label>
           </div>
@@ -122,14 +129,14 @@ export function CookieConsent() {
 
         <div className="mt-5 flex flex-col gap-2 sm:flex-row">
           <button type="button" onClick={() => save(customizing ? analytics : true)} className="btn btn-primary">
-            {customizing ? "Salvar escolha" : "Aceitar"}
+            {customizing ? "Salvar preferências" : "Aceitar todos"}
           </button>
           <button type="button" onClick={() => save(false)} className="btn btn-secondary">
-            Só o necessário
+            Somente necessários
           </button>
           {!customizing ? (
             <button type="button" onClick={() => setCustomizing(true)} className="btn btn-ghost">
-              Escolher
+              Personalizar
             </button>
           ) : null}
         </div>

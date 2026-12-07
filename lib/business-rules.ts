@@ -196,12 +196,12 @@ export function motivoBloqueioInscricao(
     aluno.cursosConcluidos.includes(turmaAlvo.cursoId) ||
     doAluno.some((i) => i.cursoId === turmaAlvo.cursoId && i.status === "concluida")
   ) {
-    return "Este CPF já concluiu este curso. Cada pessoa faz o mesmo curso uma vez só.";
+    return "Este CPF já concluiu este curso. Cada participante pode realizar o mesmo curso apenas uma vez.";
   }
 
   const ativa = doAluno.find((i) => i.cursoId === turmaAlvo.cursoId && STATUS_INSCRICAO_ATIVA.includes(i.status));
   if (ativa) {
-    return "Este CPF já tem uma inscrição neste curso.";
+    return "Este CPF já possui inscrição neste curso.";
   }
 
   const diasAlvo = new Set(turmaAlvo.encontros.map((e) => diaLocal(e.data)));
@@ -211,7 +211,7 @@ export function motivoBloqueioInscricao(
     if (!outra) continue;
     const choque = outra.encontros.find((e) => diasAlvo.has(diaLocal(e.data)));
     if (choque) {
-      return `Este CPF já está inscrito em "${outra.cursoNome}" no dia ${dataBr(diaLocal(choque.data))}. Não dá para fazer duas turmas no mesmo dia.`;
+      return `Este CPF já está inscrito em “${outra.cursoNome}” no dia ${dataBr(diaLocal(choque.data))}. Não é permitida a inscrição em duas turmas com aulas no mesmo dia.`;
     }
   }
 

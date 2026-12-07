@@ -68,12 +68,11 @@ export function horarioDoDia(encontros: Encontro[]): string | null {
 
 export type TomVagas = "livre" | "poucas" | "cheia";
 
-/** Texto e cor das vagas: "8 vagas", "Últimas 3 vagas", "Turma cheia". */
+/** Texto e cor das vagas: "8 vagas disponíveis", "1 vaga disponível", "Turma completa". */
 export function situacaoDasVagas(vagas: number): { texto: string; tom: TomVagas } {
-  if (vagas <= 0) return { texto: "Turma cheia", tom: "cheia" };
-  if (vagas === 1) return { texto: "Última vaga", tom: "poucas" };
-  if (vagas <= 5) return { texto: `Últimas ${vagas} vagas`, tom: "poucas" };
-  return { texto: `${vagas} vagas`, tom: "livre" };
+  if (vagas <= 0) return { texto: "Turma completa", tom: "cheia" };
+  if (vagas === 1) return { texto: "1 vaga disponível", tom: "poucas" };
+  return { texto: `${vagas} vagas disponíveis`, tom: vagas <= 5 ? "poucas" : "livre" };
 }
 
 /** "09 dez a 10 dez" ou "09/12/2026" quando é um dia só. */
@@ -111,15 +110,15 @@ export function quantidadeDeDias(encontros: Encontro[]): string {
   return n === 1 ? "1 dia" : `${n} dias`;
 }
 
-/** "Começa hoje", "Começa amanhã", "Começa em 5 dias". */
+/** "Início hoje", "Início amanhã", "Início em 5 dias". */
 export function contagemParaInicio(encontros: Encontro[], hoje: Date = new Date()): string | null {
   const primeiro = encontrosOrdenados(encontros)[0];
   if (!primeiro) return null;
   const dias = diasEntre(diaLocal(hoje), diaLocal(primeiro.data));
-  if (dias < 0) return "Já começou";
-  if (dias === 0) return "Começa hoje";
-  if (dias === 1) return "Começa amanhã";
-  return `Começa em ${dias} dias`;
+  if (dias < 0) return "Em andamento";
+  if (dias === 0) return "Início hoje";
+  if (dias === 1) return "Início amanhã";
+  return `Início em ${dias} dias`;
 }
 
 export function primeiroNome(nome: string): string {

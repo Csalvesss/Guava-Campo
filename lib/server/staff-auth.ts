@@ -36,7 +36,7 @@ export async function autenticarEquipe(req: Request): Promise<Resultado> {
     email = decodificado.email?.toLowerCase();
     verificado = decodificado.email_verified;
   } catch {
-    return negar(401, "Sessão expirada", "Sua sessão expirou. Entre de novo.");
+    return negar(401, "Sessão expirada", "Sua sessão expirou. Entre novamente.");
   }
 
   if (!email || verificado === false) {

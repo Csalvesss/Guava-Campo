@@ -31,7 +31,7 @@ export function DetalheDaTurma({ id, abaInicial }: { id: string; abaInicial?: st
       <Pagina titulo="Turma não encontrada" voltar={{ href: "/sindicato/turmas", rotulo: "Todas as turmas" }}>
         <Vazio
           titulo="Esta turma não existe mais"
-          texto="Ela pode ter sido apagada por outra pessoa da equipe."
+          texto="Ela pode ter sido excluída por outro membro da equipe."
           acao={
             <Link href="/sindicato/turmas" className="btn btn-secondary">
               Ver as turmas
@@ -176,9 +176,9 @@ function Ficha({ turma }: { turma: Turma }) {
         {turma.numeroOficio ? <span className="block text-ink-3">Ofício {turma.numeroOficio}</span> : null}
       </Item>
       <Item rotulo="Inscrição pelo site">
-        {turma.publicadaNoPortal ? "Aparece no site" : "Escondida do site"}
+        {turma.publicadaNoPortal ? "Aparece no site" : "Oculta no site"}
         <span className="block text-ink-3">
-          {turma.confirmacaoAutomatica ? "Confirma sozinha até lotar" : "A equipe confirma cada pessoa"}
+          {turma.confirmacaoAutomatica ? "Confirmação automática até o limite de vagas" : "Confirmação individual pela equipe"}
         </span>
       </Item>
       <Item rotulo="Participantes">

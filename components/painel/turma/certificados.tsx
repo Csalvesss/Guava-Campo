@@ -31,7 +31,7 @@ function lerArquivo(arquivo: File): Promise<ArquivoEnviado> {
 }
 
 function falhaLocal(mensagem: string): Falha {
-  return { ok: false, status: 400, titulo: "Confira o arquivo", mensagem };
+  return { ok: false, status: 400, titulo: "Verifique o arquivo", mensagem };
 }
 
 /** Emite (ou troca o arquivo de) um certificado e atualiza a tela como o servidor fez. */
@@ -79,14 +79,14 @@ export function AbaCertificados({ turma, inscricoes }: { turma: Turma; inscricoe
   }
 
   if (lista.length === 0) {
-    return <Vazio titulo="Ninguém confirmado ainda" texto="Os certificados aparecem aqui depois das aulas." />;
+    return <Vazio titulo="Nenhum aluno confirmado" texto="Os certificados são listados após a realização das aulas." />;
   }
 
   return (
     <div>
       <p className="max-w-3xl text-ink-2">
-        Recebe certificado quem teve {FREQUENCIA_MINIMA}% de presença e foi aprovado pelo instrutor. Envie o PDF oficial do SENAR
-        de cada aluno; enquanto ele não chega, dá para liberar um certificado provisório.
+        Têm direito ao certificado os alunos com {FREQUENCIA_MINIMA}% de presença e aprovados pelo instrutor. Envie o PDF oficial do
+        SENAR de cada aluno; até o recebimento, é possível liberar um certificado provisório.
       </p>
 
       {prontos.length > 0 ? (
@@ -94,7 +94,7 @@ export function AbaCertificados({ turma, inscricoes }: { turma: Turma; inscricoe
           <BotaoCarregando pendente={emitindoTodos} onClick={() => void emitirTodos()} className="btn btn-primary">
             Liberar provisório para {prontos.length} {prontos.length === 1 ? "aluno" : "alunos"}
           </BotaoCarregando>
-          <span className="hint">O aluno baixa em “Minhas inscrições”, no site.</span>
+          <span className="hint">O aluno faz o download em “Minhas inscrições”, no site.</span>
         </div>
       ) : null}
       <MensagemDeFalha falha={falhaGeral} className="mt-4" />
@@ -146,7 +146,7 @@ function LinhaDeCertificado({
     evento.target.value = "";
     if (!arquivo) return;
     if (!TIPOS.includes(arquivo.type)) return setFalha(falhaLocal("Envie o certificado em PDF, PNG ou JPG."));
-    if (arquivo.size > TAMANHO_MAXIMO) return setFalha(falhaLocal("O arquivo passa de 700 KB. Reduza o PDF e tente de novo."));
+    if (arquivo.size > TAMANHO_MAXIMO) return setFalha(falhaLocal("O arquivo excede 700 KB. Reduza o tamanho do PDF e tente novamente."));
     await executar("enviar", async () => emitir(inscricao, await lerArquivo(arquivo)));
   }
 
@@ -157,7 +157,7 @@ function LinhaDeCertificado({
         <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
           {certificado ? (
             <Status tom={certificado.arquivoId ? "verde" : "amarelo"}>
-              {certificado.arquivoId ? "PDF do SENAR enviado" : "Provisório: falta o PDF do SENAR"}
+              {certificado.arquivoId ? "PDF do SENAR enviado" : "Provisório: aguardando o PDF do SENAR"}
             </Status>
           ) : (
             <Status tom={situacao.tom}>{situacao.texto}</Status>

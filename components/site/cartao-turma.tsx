@@ -103,7 +103,7 @@ export function SeloVagas({ vagas }: { vagas: number }) {
 export function CartaoTurma({ turma }: { turma: TurmaPublica }) {
   const contagem = contagemParaInicio(turma.encontros);
   const cheia = turma.vagasRestantes <= 0;
-  const acao = cheia ? "Entrar na lista de espera" : "Quero me inscrever";
+  const acao = cheia ? "Entrar na lista de espera" : "Fazer inscrição";
 
   return (
     <article className="card flex flex-col">
@@ -136,7 +136,9 @@ export function CartaoTurma({ turma }: { turma: TurmaPublica }) {
           {acao}
         </Link>
         {cheia ? (
-          <p className="mt-2 text-center text-[0.9375rem] text-ink-3">Se abrir vaga, o sindicato chama você.</p>
+          <p className="mt-2 text-center text-[0.9375rem] text-ink-3">
+            Em caso de desistência, o Sindicato Rural entra em contato.
+          </p>
         ) : null}
       </div>
     </article>

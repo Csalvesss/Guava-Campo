@@ -69,12 +69,12 @@ export function Inicio() {
 
       <section aria-labelledby="pendencias" className="mt-10">
         <h2 id="pendencias" className="text-2xl">
-          Para resolver
+          Pendências
         </h2>
         {lista.length === 0 ? (
           <div className="card mt-4 flex items-center gap-3 p-5 text-brand-900">
             <CheckCircle2 className="size-6 shrink-0 text-brand-600" aria-hidden />
-            <p className="font-semibold">Tudo em dia. Nenhuma pendência agora.</p>
+            <p className="font-semibold">Nenhuma pendência no momento.</p>
           </div>
         ) : (
           <ul className="card mt-4 divide-y divide-line overflow-hidden">
@@ -106,7 +106,7 @@ export function Inicio() {
           </Link>
         </div>
         {proximas.length === 0 ? (
-          <p className="mt-4 text-ink-2">Nenhuma turma marcada. Crie a próxima em “Nova turma”.</p>
+          <p className="mt-4 text-ink-2">Nenhuma turma agendada. Cadastre a próxima em “Nova turma”.</p>
         ) : (
           <ul className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {proximas.map((t) => (

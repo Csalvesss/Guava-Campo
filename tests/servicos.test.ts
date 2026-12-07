@@ -60,7 +60,7 @@ describe("inscrição pelo site, sem login", () => {
     const { repo } = novoRepo();
     const r = await inscreverPeloSite(repo, { ...pessoa("111444777"), turmaId: "demo-horta" }, SEGREDO, HOJE);
     if (!r.ok) throw new Error(r.mensagem);
-    expect(r).toMatchObject({ status: "pendente", titulo: "Inscrição recebida!", primeiroNome: "Pessoa" });
+    expect(r).toMatchObject({ status: "pendente", titulo: "Inscrição recebida", primeiroNome: "Pessoa" });
     expect(r.turma.vagasRestantes).toBe(10);
 
     const alunoId = verificarTokenAluno(r.token, SEGREDO);
@@ -78,9 +78,9 @@ describe("inscrição pelo site, sem login", () => {
   it("turma com confirmação automática já garante a vaga; turma cheia vai para a lista de espera", async () => {
     const { repo } = novoRepo();
     const ordenha = await inscreverPeloSite(repo, { ...pessoa("111444777"), turmaId: "demo-ordenha" }, SEGREDO, HOJE);
-    expect(ordenha).toMatchObject({ ok: true, status: "confirmada", titulo: "Vaga confirmada!" });
+    expect(ordenha).toMatchObject({ ok: true, status: "confirmada", titulo: "Vaga confirmada" });
     const nr31 = await inscreverPeloSite(repo, { ...pessoa("222555888"), turmaId: "demo-nr31" }, SEGREDO, HOJE);
-    expect(nr31).toMatchObject({ ok: true, status: "lista_espera", titulo: "Você está na lista de espera" });
+    expect(nr31).toMatchObject({ ok: true, status: "lista_espera", titulo: "Inscrição na lista de espera" });
   });
 
   it("quem já tem cadastro entra com o mesmo cadastro", async () => {
@@ -103,7 +103,7 @@ describe("inscrição pelo site, sem login", () => {
     expect(await inscreverPeloSite(repo, dados, SEGREDO, HOJE)).toEqual({
       ok: false,
       titulo: "Inscrição não permitida",
-      mensagem: "Este CPF já tem uma inscrição neste curso.",
+      mensagem: "Este CPF já possui inscrição neste curso.",
     });
     const outraData = await inscreverPeloSite(repo, { ...dados, dataNascimento: "11/05/1980", turmaId: "demo-ordenha" }, SEGREDO, HOJE);
     expect(outraData).toMatchObject({ ok: false, titulo: "Dados não conferem" });
@@ -131,7 +131,7 @@ describe("inscrição pelo site, sem login", () => {
     expect(r.ok).toBe(false);
     if (r.ok) return;
     expect(r.erros?.map((e) => e.campo)).toEqual(["nome", "cpf", "dataNascimento", "telefone", "categoria", "municipio", "aceitePrivacidade"]);
-    expect(r.erros?.find((e) => e.campo === "cpf")?.mensagem).toBe("CPF inválido. Confira os 11 números.");
+    expect(r.erros?.find((e) => e.campo === "cpf")?.mensagem).toBe("CPF inválido. Verifique os 11 dígitos.");
   });
 
   it("robô que preenche o campo escondido não cria cadastro", async () => {
@@ -178,7 +178,7 @@ describe("consulta com CPF e data de nascimento", () => {
     expect(errada).toEqual(inexistente);
     expect(await consultarPorCpf(repo, { cpf: "111", dataNascimento: "15/03/1972" }, SEGREDO, HOJE)).toEqual({
       ok: false,
-      mensagem: "Confira o CPF e a data de nascimento.",
+      mensagem: "Verifique o CPF e a data de nascimento.",
     });
   });
 
@@ -269,7 +269,7 @@ describe("certificados", () => {
     const pedro = inscricaoDe(estado, "demo-motosserra", "Pedro Henrique Gomes");
     const comArquivo = (mime: string, conteudo: Buffer) => ({ inscricaoId: pedro.id, arquivo: { nome: "x.pdf", mime, base64: conteudo.toString("base64") } });
 
-    await falhaCom(emitirCertificado(repo, comArquivo("application/pdf", Buffer.from("<html><script>alert(1)</script></html>"))), 400, /de verdade/);
+    await falhaCom(emitirCertificado(repo, comArquivo("application/pdf", Buffer.from("<html><script>alert(1)</script></html>"))), 400, /PDF, PNG ou JPG válido/);
     await falhaCom(emitirCertificado(repo, comArquivo("text/html", Buffer.from("<html></html>"))), 400, "Envie o certificado em PDF, PNG ou JPG.");
     await falhaCom(emitirCertificado(repo, comArquivo("toString", Buffer.from("%PDF-1.4"))), 400, "Envie o certificado em PDF, PNG ou JPG.");
     await falhaCom(emitirCertificado(repo, comArquivo("application/pdf", Buffer.alloc(0))), 400, "O arquivo está vazio.");
@@ -336,7 +336,7 @@ describe("cadastro de turmas e alunos pela equipe", () => {
       },
       HOJE,
     );
-    expect(r).toEqual({ criados: 1, ignorados: 2, invalidos: [{ linha: 5, motivo: "CPF inválido. Confira os 11 números." }] });
+    expect(r).toEqual({ criados: 1, ignorados: 2, invalidos: [{ linha: 5, motivo: "CPF inválido. Verifique os 11 dígitos." }] });
     expect(await repo.listAlunos()).toHaveLength(10);
   });
 });

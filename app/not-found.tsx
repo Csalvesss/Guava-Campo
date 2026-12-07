@@ -13,7 +13,7 @@ export default function NaoEncontrado() {
           <SearchX className="size-14 text-brand-600" strokeWidth={1.75} aria-hidden />
           <h1 className="mt-4 text-2xl sm:text-3xl">Página não encontrada</h1>
           <p className="mt-2 max-w-md text-lg text-ink-2">
-            O link pode estar errado ou a turma não está mais no site. Veja os cursos abertos.
+            O endereço acessado não existe ou a turma não está mais disponível.
           </p>
           <div className="mt-6 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Link href="/#cursos" className="btn btn-primary btn-lg">

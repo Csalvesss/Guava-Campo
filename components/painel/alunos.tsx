@@ -5,8 +5,8 @@ import { FileSpreadsheet, MessageCircle, Plus, Search } from "lucide-react";
 import { useMemo, useState, type ReactNode } from "react";
 import { baixarPlanilha } from "@/lib/client/planilha";
 import { diaParaBr, formatFullDate } from "@/lib/dates";
-import { periodoDasDatas, primeiroNome } from "@/lib/format";
-import { categoriaCurta, combina, planilhaDeAlunos, tomDaInscricao } from "@/lib/painel";
+import { periodoDasDatas } from "@/lib/format";
+import { categoriaCurta, combina, planilhaDeAlunos, saudacaoDoSindicato, tomDaInscricao } from "@/lib/painel";
 import { categoriaLabels, inscricaoStatusLabels, type Aluno, type CategoriaAluno, type Inscricao } from "@/lib/types";
 import { linkWhatsapp } from "@/lib/validation";
 import { CadastroDeAluno } from "./cadastro-aluno";
@@ -58,7 +58,7 @@ export function ListaDeAlunos() {
   return (
     <Pagina
       titulo="Alunos"
-      descricao="Quem já se inscreveu pelo site ou foi cadastrado pela equipe."
+      descricao="Participantes inscritos pelo site ou cadastrados pela equipe."
       acoes={
         <>
           <button type="button" onClick={() => setImportando(true)} className="btn btn-secondary">
@@ -98,8 +98,8 @@ export function ListaDeAlunos() {
       {filtrados.length === 0 ? (
         <div className="mt-6">
           <Vazio
-            titulo={busca ? "Ninguém encontrado" : "Nenhum aluno aqui ainda"}
-            texto={busca ? "Confira o nome ou tente pelo CPF." : "Os alunos aparecem quando se inscrevem pelo site ou quando a equipe cadastra."}
+            titulo={busca ? "Nenhum resultado encontrado" : "Nenhum aluno cadastrado"}
+            texto={busca ? "Verifique o nome ou faça a busca pelo CPF." : "Os alunos são listados após a inscrição pelo site ou o cadastro pela equipe."}
           />
         </div>
       ) : (
@@ -201,15 +201,15 @@ function FichaDoAluno({ aluno, inscricoes, aoInscrever }: { aluno: Aluno; inscri
   const ordenadas = [...inscricoes].sort((a, b) => b.dataInscricao.localeCompare(a.dataInscricao));
   const autorizacao = aluno.consentimento
     ? aluno.consentimento.versao.startsWith("equipe:")
-      ? `Autorizou à equipe em ${formatFullDate(aluno.consentimento.aceitoEm)}`
-      : `Aceitou a política no site em ${formatFullDate(aluno.consentimento.aceitoEm)}`
+      ? `Autorização registrada pela equipe em ${formatFullDate(aluno.consentimento.aceitoEm)}`
+      : `Política de Privacidade aceita no site em ${formatFullDate(aluno.consentimento.aceitoEm)}`
     : "Sem registro";
 
   return (
     <div>
       <div className="flex flex-wrap gap-2">
         <a
-          href={linkWhatsapp(aluno.telefone, `Olá, ${primeiroNome(aluno.nome)}! Aqui é do Sindicato Rural de São José dos Campos.`)}
+          href={linkWhatsapp(aluno.telefone, saudacaoDoSindicato(aluno.nome))}
           target="_blank"
           rel="noopener noreferrer"
           className="btn btn-zap btn-sm"
@@ -238,7 +238,7 @@ function FichaDoAluno({ aluno, inscricoes, aoInscrever }: { aluno: Aluno; inscri
 
       <h3 className="mt-8 text-xl">Cursos</h3>
       {ordenadas.length === 0 ? (
-        <p className="mt-2 text-ink-3">Ainda sem inscrição.</p>
+        <p className="mt-2 text-ink-3">Nenhuma inscrição registrada.</p>
       ) : (
         <ul className="mt-3 divide-y divide-line">
           {ordenadas.map((i) => {
@@ -251,7 +251,7 @@ function FichaDoAluno({ aluno, inscricoes, aoInscrever }: { aluno: Aluno; inscri
                       {turma.cursoNome}
                     </Link>
                   ) : (
-                    <p className="font-bold text-ink">Turma apagada</p>
+                    <p className="font-bold text-ink">Turma excluída</p>
                   )}
                   <p className="text-[0.9375rem] text-ink-3">
                     {turma ? periodoDasDatas(turma.encontros) : ""}

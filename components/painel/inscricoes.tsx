@@ -76,7 +76,7 @@ export function ListaDeInscricoes({ abaInicial }: { abaInicial?: string }) {
   return (
     <Pagina
       titulo="Inscrições"
-      descricao="Confirme as vagas, chame a lista de espera e avise os alunos pelo WhatsApp."
+      descricao="Confirmação de vagas, gestão da lista de espera e comunicação com os alunos pelo WhatsApp."
       acoes={
         <button type="button" onClick={() => setNova(true)} className="btn btn-primary">
           <Plus className="size-5" aria-hidden />
@@ -122,14 +122,14 @@ export function ListaDeInscricoes({ abaInicial }: { abaInicial?: string }) {
       {filtradas.length === 0 ? (
         <div className="mt-6">
           <Vazio
-            titulo={busca ? "Ninguém encontrado" : aba === "pendente" ? "Nenhuma inscrição para confirmar" : `Nada em “${ROTULOS[aba]}”`}
-            texto={aba === "pendente" && !busca ? "Quando alguém se inscrever pelo site, aparece aqui." : undefined}
+            titulo={busca ? "Nenhum resultado encontrado" : aba === "pendente" ? "Nenhuma inscrição para confirmar" : `Nenhuma inscrição em “${ROTULOS[aba]}”`}
+            texto={aba === "pendente" && !busca ? "As novas inscrições realizadas pelo site são listadas aqui." : undefined}
           />
         </div>
       ) : (
         <>
           {aba === "pendente" || aba === "lista_espera" ? (
-            <p className="hint mt-5">Na ordem de prioridade: produtor, familiar e trabalhador. Depois, quem se inscreveu primeiro.</p>
+            <p className="hint mt-5">Ordem de prioridade: produtor, familiar e trabalhador; em seguida, por data de inscrição.</p>
           ) : null}
           <ul className="card mt-3 divide-y divide-line overflow-hidden">
             {filtradas.slice(0, limite).map((i) => {

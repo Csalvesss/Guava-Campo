@@ -8,7 +8,7 @@ export function AvisoModo({ modo }: { modo: ModoSistema }) {
     <div className="bg-accent-100 text-accent-700">
       <p className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2 text-sm font-semibold sm:px-6">
         <FlaskConical className="size-4 shrink-0" aria-hidden />
-        Demonstração: os cursos e as pessoas desta versão são fictícios.
+        Ambiente de demonstração: os cursos e os participantes exibidos são fictícios.
       </p>
     </div>
   );

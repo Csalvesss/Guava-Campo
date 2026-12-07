@@ -57,7 +57,7 @@ export function NovaInscricao({
       aberta={aberta}
       aoFechar={aoFechar}
       titulo="Nova inscrição"
-      descricao={turmaFixa ? turmaFixa.cursoNome : "Para quem se inscreve pelo telefone, pelo WhatsApp ou na sede."}
+      descricao={turmaFixa ? turmaFixa.cursoNome : "Inscrições recebidas por telefone, WhatsApp ou na sede."}
       larga
     >
       <Formulario
@@ -116,14 +116,14 @@ function Formulario({
 
   function validar(): Partial<Record<CampoDoForm, string>> {
     const e: Partial<Record<CampoDoForm, string>> = {};
-    if (!turmaId) e.turmaId = "Escolha a turma.";
-    if (!cpfValido(cpf)) e.cpf = "CPF inválido. Confira os 11 números.";
-    if (!normalizarNome(nome)) e.nome = "Escreva o nome completo, como no documento.";
-    if (nascimento.trim() && !parseDataNascimento(nascimento)) e.dataNascimento = "Data inválida. Use dia/mês/ano, por exemplo 15/03/1972.";
+    if (!turmaId) e.turmaId = "Selecione a turma.";
+    if (!cpfValido(cpf)) e.cpf = "CPF inválido. Verifique os 11 dígitos.";
+    if (!normalizarNome(nome)) e.nome = "Informe o nome completo, conforme o documento.";
+    if (nascimento.trim() && !parseDataNascimento(nascimento)) e.dataNascimento = "Data inválida. Use o formato dd/mm/aaaa, por exemplo 15/03/1972.";
     if (!normalizarTelefone(telefone)) e.telefone = "Telefone com DDD, por exemplo (12) 98111-2233.";
-    if (!categoria) e.categoria = "Escolha uma das opções.";
-    if (!municipio.trim()) e.municipio = "Informe a cidade.";
-    if (!autorizou) e.autorizacaoAluno = "Confirme que o aluno autorizou.";
+    if (!categoria) e.categoria = "Selecione uma das opções.";
+    if (!municipio.trim()) e.municipio = "Informe o município.";
+    if (!autorizou) e.autorizacaoAluno = "Confirme a autorização do aluno.";
     return e;
   }
 
@@ -163,8 +163,8 @@ function Formulario({
       inscricao.status === "confirmada"
         ? "Vaga confirmada"
         : inscricao.status === "lista_espera"
-          ? "Turma cheia: entrou na lista de espera"
-          : "Inscrição feita: falta confirmar a vaga";
+          ? "Turma completa: inscrição na lista de espera"
+          : "Inscrição registrada: vaga a confirmar";
     return (
       <div>
         <Mensagem tom="ok" titulo={titulo}>
@@ -261,7 +261,7 @@ function Formulario({
             />
           )}
         </Campo>
-        <Campo rotulo="Cidade onde mora" erro={erros.municipio}>
+        <Campo rotulo="Município de residência" erro={erros.municipio}>
           {(props) => (
             <>
               <input
@@ -285,7 +285,7 @@ function Formulario({
       <EscolhaDeCategoria valor={categoria} aoMudar={setCategoria} erro={erros.categoria} />
 
       <div>
-        <Caixa marcada={autorizou} aoMudar={setAutorizou} dica="Conte que os dados vão para o sindicato e o SENAR-SP, só para o curso.">
+        <Caixa marcada={autorizou} aoMudar={setAutorizou} dica="Informe ao aluno que os dados serão utilizados pelo Sindicato e pelo SENAR-SP exclusivamente para o curso.">
           O aluno autorizou o uso dos dados para a inscrição
         </Caixa>
         {erros.autorizacaoAluno ? <p className="field-error">{erros.autorizacaoAluno}</p> : null}

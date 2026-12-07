@@ -5,7 +5,7 @@ import { COOKIE_PREFERENCES_EVENT } from "@/lib/privacy";
 export function CookieSettingsButton({ className = "text-left hover:text-white" }: { className?: string }) {
   return (
     <button type="button" onClick={() => window.dispatchEvent(new Event(COOKIE_PREFERENCES_EVENT))} className={className}>
-      Escolher cookies
+      Preferências de cookies
     </button>
   );
 }

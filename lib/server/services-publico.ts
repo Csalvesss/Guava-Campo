@@ -47,22 +47,27 @@ export async function obterTurmaPublica(repo: Repo, id: string, hoje = new Date(
   return paraTurmaPublica(turma, await repo.listInscricoesByTurma(id), hoje);
 }
 
+/** Mantém o telefone numa linha só: troca o espaço por um não separável e impede a quebra no hífen. */
+function semQuebra(telefone: string): string {
+  return telefone.replace(/ /g, "\u00a0").replace(/-/g, "\u2060-\u2060");
+}
+
 function mensagemDoStatus(status: InscricaoStatus, turma: Turma, telefone: string) {
   if (status === "confirmada") {
     return {
-      titulo: "Vaga confirmada!",
-      mensagem: `Sua vaga em "${turma.cursoNome}" está garantida. O sindicato vai mandar os detalhes pelo WhatsApp ${telefone}.`,
+      titulo: "Vaga confirmada",
+      mensagem: `Sua vaga no curso “${turma.cursoNome}” está confirmada. As orientações da turma serão enviadas pelo WhatsApp ${semQuebra(telefone)}.`,
     };
   }
   if (status === "lista_espera") {
     return {
-      titulo: "Você está na lista de espera",
-      mensagem: `A turma "${turma.cursoNome}" está cheia. Se abrir uma vaga, o sindicato chama você pelo WhatsApp ${telefone}.`,
+      titulo: "Inscrição na lista de espera",
+      mensagem: `As vagas do curso “${turma.cursoNome}” estão preenchidas. Em caso de desistência, o Sindicato Rural entrará em contato pelo WhatsApp ${semQuebra(telefone)}.`,
     };
   }
   return {
-    titulo: "Inscrição recebida!",
-    mensagem: `O sindicato vai conferir e confirmar sua vaga em "${turma.cursoNome}" pelo WhatsApp ${telefone}.`,
+    titulo: "Inscrição recebida",
+    mensagem: `Sua inscrição no curso “${turma.cursoNome}” foi registrada e está em análise. A confirmação da vaga será enviada pelo WhatsApp ${semQuebra(telefone)}.`,
   };
 }
 
@@ -77,19 +82,23 @@ export async function inscreverPeloSite(
 
   // Campo escondido: pessoas não preenchem, robôs sim.
   if (typeof entrada.site === "string" && entrada.site.trim() !== "") {
-    return { ok: false, titulo: "Não foi possível enviar", mensagem: "Tente de novo ou fale com o sindicato pelo WhatsApp." };
+    return {
+      ok: false,
+      titulo: "Não foi possível enviar",
+      mensagem: "Tente novamente ou entre em contato com o Sindicato Rural pelo WhatsApp.",
+    };
   }
 
   const validacao = validarDadosAluno(entrada, { nascimentoObrigatorio: true, hoje });
   const erros = [...validacao.erros];
   if (entrada.aceitePrivacidade !== true) {
-    erros.push({ campo: "aceitePrivacidade", mensagem: "Para continuar, marque que você concorda com o uso dos seus dados." });
+    erros.push({ campo: "aceitePrivacidade", mensagem: "Para concluir a inscrição, é necessário aceitar a Política de Privacidade." });
   }
   const turmaId = typeof entrada.turmaId === "string" ? entrada.turmaId : "";
-  if (!turmaId) erros.push({ campo: "geral", mensagem: "Escolha uma turma." });
+  if (!turmaId) erros.push({ campo: "geral", mensagem: "Selecione uma turma." });
 
   if (erros.length > 0 || !validacao.dados) {
-    return { ok: false, titulo: "Confira os dados", mensagem: "Alguns campos precisam de ajuste.", erros };
+    return { ok: false, titulo: "Verifique os dados", mensagem: "Há campos que precisam ser corrigidos.", erros };
   }
   const dados = validacao.dados;
   const agora = hoje.toISOString();
@@ -98,10 +107,10 @@ export async function inscreverPeloSite(
     const r = await repo.transaction(async (tx) => {
       const turma = await tx.getTurma(turmaId);
       if (!turma || !turma.publicadaNoPortal) {
-        throw new ErroDeNegocio(404, "Turma não encontrada", "Esta turma não está mais disponível. Veja as outras turmas abertas.");
+        throw new ErroDeNegocio(404, "Turma não encontrada", "Esta turma não está mais disponível. Consulte os demais cursos com inscrições abertas.");
       }
       if (!turmaAceitaInscricao(turma, hoje)) {
-        throw new ErroDeNegocio(409, "Inscrições encerradas", "As inscrições desta turma foram encerradas. Fale com o sindicato pelo WhatsApp.");
+        throw new ErroDeNegocio(409, "Inscrições encerradas", "O período de inscrições desta turma foi encerrado. Para mais informações, entre em contato com o Sindicato Rural.");
       }
 
       const existente = await tx.findAlunoByCpf(dados.cpfDigits);
@@ -109,7 +118,7 @@ export async function inscreverPeloSite(
         throw new ErroDeNegocio(
           409,
           "Dados não conferem",
-          "Este CPF já está cadastrado com outra data de nascimento. Fale com o sindicato pelo WhatsApp para corrigir.",
+          "Este CPF já está cadastrado com outra data de nascimento. Entre em contato com o Sindicato Rural para regularizar o cadastro.",
         );
       }
 
@@ -202,7 +211,7 @@ export async function inscreverPeloSite(
 }
 
 const NAO_ENCONTRADO =
-  "Não encontramos inscrição com esse CPF e data de nascimento. Confira os números ou fale com o sindicato pelo WhatsApp.";
+  "Nenhuma inscrição foi localizada com o CPF e a data de nascimento informados. Verifique os dados ou entre em contato com o Sindicato Rural.";
 
 /** Consulta com CPF e data de nascimento (mesma resposta para "não existe" e "não confere"). */
 export async function consultarPorCpf(
@@ -215,7 +224,7 @@ export async function consultarPorCpf(
   const cpf = typeof entrada.cpf === "string" ? entrada.cpf : "";
   const nascimento = parseDataNascimento(typeof entrada.dataNascimento === "string" ? entrada.dataNascimento : "", hoje);
   if (!cpfValido(cpf) || !nascimento) {
-    return { ok: false, mensagem: "Confira o CPF e a data de nascimento." };
+    return { ok: false, mensagem: "Verifique o CPF e a data de nascimento." };
   }
 
   const aluno = await repo.findAlunoByCpf(somenteDigitos(cpf));

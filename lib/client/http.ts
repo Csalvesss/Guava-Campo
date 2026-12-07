@@ -16,10 +16,10 @@ export interface Falha {
 export type Sucesso<T> = { ok: true; status: number; dados: T };
 
 export function tituloPadrao(status: number): string {
-  if (status === 429) return "Muitas tentativas";
-  if (status === 503) return "Sistema em preparação";
+  if (status === 429) return "Limite de tentativas atingido";
+  if (status === 503) return "Serviço indisponível";
   if (status === 401) return "Acesso expirado";
-  if (status === 403) return "Sem acesso";
+  if (status === 403) return "Acesso não autorizado";
   if (status === 404) return "Não encontrado";
   return "Não foi possível concluir";
 }
@@ -28,7 +28,7 @@ const SEM_CONEXAO: Falha = {
   ok: false,
   status: 0,
   titulo: "Sem conexão",
-  mensagem: "Não conseguimos falar com o site. Confira a internet e tente de novo.",
+  mensagem: "Não foi possível conectar ao servidor. Verifique a conexão com a internet e tente novamente.",
 };
 
 export async function chamar<T>(url: string, init: RequestInit = {}): Promise<Sucesso<T> | Falha> {
@@ -58,7 +58,7 @@ export async function chamar<T>(url: string, init: RequestInit = {}): Promise<Su
     mensagem:
       typeof corpo?.mensagem === "string"
         ? corpo.mensagem
-        : "Tente de novo em alguns minutos. Se precisar, fale com o sindicato pelo WhatsApp.",
+        : "Tente novamente em alguns minutos. Se o problema persistir, entre em contato com o Sindicato Rural.",
     erros: Array.isArray(corpo?.erros) ? (corpo.erros as ErroCampo[]) : undefined,
   };
 }
@@ -97,7 +97,7 @@ export async function baixarArquivo(url: string, cabecalhos: HeadersInit, padrao
     return SEM_CONEXAO;
   }
   if (!resposta.ok) {
-    let mensagem = "Não foi possível baixar agora. Tente de novo em alguns minutos.";
+    let mensagem = "Não foi possível concluir o download. Tente novamente em alguns minutos.";
     try {
       const corpo = (await resposta.json()) as { mensagem?: string };
       if (corpo.mensagem) mensagem = corpo.mensagem;

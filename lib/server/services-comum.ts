@@ -77,30 +77,30 @@ export function validarDadosAluno(
   const erros: ErroCampo[] = [];
 
   const nome = normalizarNome(texto(entrada.nome));
-  if (!nome) erros.push({ campo: "nome", mensagem: "Escreva o nome completo, como está no documento." });
+  if (!nome) erros.push({ campo: "nome", mensagem: "Informe o nome completo, conforme o documento de identidade." });
 
   const cpfTexto = texto(entrada.cpf);
-  if (!cpfValido(cpfTexto)) erros.push({ campo: "cpf", mensagem: "CPF inválido. Confira os 11 números." });
+  if (!cpfValido(cpfTexto)) erros.push({ campo: "cpf", mensagem: "CPF inválido. Verifique os 11 dígitos." });
 
   let dataNascimento = "";
   const nascimentoTexto = texto(entrada.dataNascimento).trim();
   if (nascimentoTexto || opcoes.nascimentoObrigatorio) {
     const data = parseDataNascimento(nascimentoTexto, opcoes.hoje);
     if (!data) {
-      erros.push({ campo: "dataNascimento", mensagem: "Data de nascimento inválida. Use dia/mês/ano, por exemplo 15/03/1972." });
+      erros.push({ campo: "dataNascimento", mensagem: "Data de nascimento inválida. Use o formato dd/mm/aaaa, por exemplo 15/03/1972." });
     } else {
       dataNascimento = data;
     }
   }
 
   const telefone = normalizarTelefone(texto(entrada.telefone));
-  if (!telefone) erros.push({ campo: "telefone", mensagem: "Número inválido. Coloque o DDD e o número, por exemplo (12) 98111-2233." });
+  if (!telefone) erros.push({ campo: "telefone", mensagem: "Telefone inválido. Informe o DDD e o número, por exemplo (12) 98111-2233." });
 
   const categoria = texto(entrada.categoria) as CategoriaAluno;
-  if (!CATEGORIAS.includes(categoria)) erros.push({ campo: "categoria", mensagem: "Escolha uma das opções." });
+  if (!CATEGORIAS.includes(categoria)) erros.push({ campo: "categoria", mensagem: "Selecione uma das opções." });
 
   const municipio = normalizarTextoCurto(entrada.municipio, 80);
-  if (!municipio) erros.push({ campo: "municipio", mensagem: "Informe a cidade onde você mora." });
+  if (!municipio) erros.push({ campo: "municipio", mensagem: "Informe o município de residência." });
 
   if (erros.length > 0 || !nome || !telefone || !municipio) return { dados: null, erros };
 

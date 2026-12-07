@@ -9,12 +9,10 @@ import {
   CheckCircle2,
   ClipboardList,
   Clock3,
-  Download,
+  FileText,
   ListOrdered,
   Loader2,
-  LogOut,
   MessageCircle,
-  RefreshCw,
   XCircle,
   type LucideIcon,
 } from "lucide-react";
@@ -91,8 +89,7 @@ export function MinhasInscricoes() {
               setTentativa((n) => n + 1);
             }}
           >
-            <RefreshCw className="size-5" aria-hidden />
-            Tentar de novo
+            Tentar novamente
           </button>
         }
       />
@@ -124,17 +121,17 @@ function Entrar({ aoEntrar }: { aoEntrar: (c: Consulta) => void }) {
     const digitos = somenteDigitos(cpf);
     const novos = {
       cpf: !digitos
-        ? "Escreva seu CPF."
+        ? "Informe o CPF."
         : digitos.length < 11
-          ? "O CPF tem 11 números."
+          ? "O CPF deve ter 11 dígitos."
           : cpfValido(digitos)
             ? undefined
-            : "Este CPF não existe. Confira os números.",
+            : "CPF inválido. Verifique os números informados.",
       nascimento: !nascimento
-        ? "Escreva sua data de nascimento."
+        ? "Informe a data de nascimento."
         : parseDataNascimento(nascimento)
           ? undefined
-          : "Escreva assim: 15/03/1980.",
+          : "Use o formato dd/mm/aaaa, por exemplo 15/03/1980.",
     };
     setErros(novos);
     setFalha(null);
@@ -148,14 +145,14 @@ function Entrar({ aoEntrar }: { aoEntrar: (c: Consulta) => void }) {
     else setFalha(r);
   }
 
-  const zap = linkWhatsappSindicato("Olá! Não estou conseguindo ver minhas inscrições no site.");
+  const zap = linkWhatsappSindicato("Olá! Preciso de ajuda para consultar minhas inscrições no site.");
 
   return (
     <div className="mx-auto max-w-xl">
       <form onSubmit={enviar} noValidate className="card p-6 sm:p-8">
         <h1 className="text-[1.875rem] sm:text-[2.25rem]">Minhas inscrições</h1>
         <p className="mt-2 text-lg text-ink-2">
-          Digite seu CPF e sua data de nascimento para ver suas inscrições e baixar o certificado.
+          Informe o CPF e a data de nascimento para consultar suas inscrições e fazer o download de certificados.
         </p>
 
         <div className="mt-6 grid gap-5">
@@ -207,7 +204,7 @@ function Entrar({ aoEntrar }: { aoEntrar: (c: Consulta) => void }) {
           <div role="alert" className="mt-6 rounded-2xl bg-red-50 p-5">
             <p className="flex items-center gap-2 text-lg font-bold text-red-800">
               <AlertCircle className="size-5 shrink-0" aria-hidden />
-              {falha.status === 404 ? "Não encontramos" : falha.titulo}
+              {falha.status === 404 ? "Inscrição não localizada" : falha.titulo}
             </p>
             <p className="mt-1 text-red-900">{falha.mensagem}</p>
           </div>
@@ -217,29 +214,29 @@ function Entrar({ aoEntrar }: { aoEntrar: (c: Consulta) => void }) {
           {enviando ? (
             <>
               <Loader2 className="size-5 animate-spin" aria-hidden />
-              Procurando…
+              Consultando…
             </>
           ) : (
-            "Ver minhas inscrições"
+            "Consultar inscrições"
           )}
         </button>
         <p className="mt-4 text-center text-[0.9375rem] text-ink-3">
-          Não precisa de senha. Neste celular, você só faz isso uma vez.
+          Após a consulta, o acesso permanece salvo neste dispositivo por até 180 dias.
         </p>
       </form>
 
       <div className="mt-5 grid gap-3 text-center">
         <p className="text-ink-2">
-          Ainda não se inscreveu?{" "}
-          <Link href="/#cursos" className="link">
+          Ainda não possui inscrição?{" "}
+          <Link href="/#cursos" className="link whitespace-nowrap">
             Ver cursos abertos
           </Link>
         </p>
         {zap ? (
           <p className="text-ink-2">
-            Com dificuldade?{" "}
-            <a href={zap} target="_blank" rel="noopener noreferrer" className="link">
-              Peça ajuda no WhatsApp
+            Precisa de ajuda?{" "}
+            <a href={zap} target="_blank" rel="noopener noreferrer" className="link whitespace-nowrap">
+              Atendimento pelo WhatsApp
             </a>
           </p>
         ) : null}
@@ -257,14 +254,14 @@ function Lista({ consulta, aoSair }: { consulta: Consulta; aoSair: () => void })
 
   return (
     <div className="mx-auto max-w-3xl">
-      <p className="text-lg font-bold text-brand-700">Olá, {aluno.primeiroNome}!</p>
+      <p className="text-lg font-bold text-brand-700">Olá, {aluno.primeiroNome}</p>
       <h1 className="mt-1 text-[1.75rem] sm:text-[2.25rem]">Minhas inscrições</h1>
 
       {aluno.inscricoes.length === 0 ? (
         <Mensagem
           Icone={ClipboardList}
-          titulo="Você ainda não tem inscrições"
-          texto="Escolha um curso aberto e faça sua inscrição em 2 minutos."
+          titulo="Nenhuma inscrição registrada"
+          texto="Não há inscrições registradas para este CPF. Confira os cursos com inscrições abertas."
           acao={
             <Link href="/#cursos" className="btn btn-primary btn-lg">
               Ver cursos abertos
@@ -283,7 +280,7 @@ function Lista({ consulta, aoSair }: { consulta: Consulta; aoSair: () => void })
           {anteriores.length > 0 ? (
             <section aria-labelledby="titulo-anteriores" className="mt-10">
               <h2 id="titulo-anteriores" className="text-2xl">
-                Cursos anteriores
+                Histórico
               </h2>
               <div className="mt-4 grid gap-5">
                 {anteriores.map((i) => (
@@ -297,11 +294,10 @@ function Lista({ consulta, aoSair }: { consulta: Consulta; aoSair: () => void })
 
       <div className="mt-10 flex flex-col gap-4 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-ink-2">
-          Este celular é de outra pessoa? Saia para ninguém ver suas inscrições.
+          Em dispositivos compartilhados, encerre o acesso ao concluir a consulta.
         </p>
         <button type="button" onClick={aoSair} className="btn btn-secondary shrink-0">
-          <LogOut className="size-5" aria-hidden />
-          Sair deste celular
+          Encerrar acesso
         </button>
       </div>
     </div>
@@ -316,7 +312,7 @@ function visualDaInscricao(i: InscricaoDoAluno): Visual {
       rotulo: "Turma cancelada",
       Icone: Ban,
       faixa: "bg-slate-100 text-slate-800",
-      texto: "Esta turma foi cancelada. O sindicato avisa quando abrir outra.",
+      texto: "Esta turma foi cancelada. O Sindicato Rural informará a abertura de novas turmas.",
     };
   }
   switch (i.status) {
@@ -327,43 +323,45 @@ function visualDaInscricao(i: InscricaoDoAluno): Visual {
         faixa: "bg-brand-100 text-brand-900",
         texto:
           i.statusTurma === "em_andamento"
-            ? "O curso está acontecendo. Vá em todas as aulas, de manhã e de tarde."
-            : "Sua vaga está garantida. Vá em todas as aulas, de manhã e de tarde, para ganhar o certificado.",
+            ? "Curso em andamento. A presença é obrigatória em todas as aulas, em todos os períodos."
+            : "Sua vaga está confirmada. Para receber o certificado, é obrigatória a presença em 100% da carga horária.",
       };
     case "lista_espera":
       return {
         rotulo: "Lista de espera",
         Icone: ListOrdered,
         faixa: "bg-slate-100 text-slate-800",
-        texto: "A turma está cheia. Se abrir vaga, o sindicato chama você pelo WhatsApp.",
+        texto:
+          "As vagas desta turma estão preenchidas. Em caso de desistência, o Sindicato Rural entra em contato pelo WhatsApp.",
       };
     case "concluida":
       return {
         rotulo: "Curso concluído",
         Icone: Award,
         faixa: "bg-accent-100 text-accent-700",
-        texto: "Parabéns! Você concluiu o curso.",
+        texto: "Curso concluído. O certificado é emitido pelo SENAR-SP.",
       };
     case "reprovada":
       return {
         rotulo: "Não aprovado",
         Icone: XCircle,
         faixa: "bg-red-50 text-red-800",
-        texto: "Para ganhar o certificado é preciso ir em todas as aulas. Se tiver dúvida, fale com o sindicato.",
+        texto:
+          "O certificado exige presença em 100% da carga horária. Em caso de dúvida, entre em contato com o Sindicato Rural.",
       };
     case "desistente":
       return {
         rotulo: "Inscrição cancelada",
         Icone: Ban,
         faixa: "bg-slate-100 text-slate-800",
-        texto: "Você não está mais nesta turma.",
+        texto: "Esta inscrição foi cancelada.",
       };
     default:
       return {
         rotulo: "Aguardando confirmação",
         Icone: Clock3,
         faixa: "bg-accent-100 text-accent-700",
-        texto: "O sindicato vai confirmar sua vaga pelo WhatsApp.",
+        texto: "Inscrição em análise. A confirmação da vaga será enviada pelo WhatsApp.",
       };
   }
 }
@@ -401,7 +399,7 @@ function CartaoInscricao({ inscricao: i, token }: { inscricao: InscricaoDoAluno;
           <Certificado certificado={i.certificado} token={token} />
         ) : i.status === "concluida" ? (
           <p className="mt-5 rounded-2xl bg-canvas p-4 text-ink-2">
-            Seu certificado está sendo preparado. O sindicato avisa quando ficar pronto.
+            O certificado está em processo de emissão. O Sindicato Rural informará quando estiver disponível.
           </p>
         ) : null}
 
@@ -436,7 +434,7 @@ function Certificado({
   return (
     <div className="mt-5 rounded-2xl bg-accent-50 p-4">
       <button type="button" onClick={baixar} disabled={baixando} className="btn btn-accent btn-lg w-full">
-        {baixando ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <Download className="size-5" aria-hidden />}
+        {baixando ? <Loader2 className="size-5 animate-spin" aria-hidden /> : <FileText className="size-5" aria-hidden />}
         {baixando ? "Baixando…" : "Baixar certificado"}
       </button>
       <p className="mt-3 text-center text-[0.9375rem] text-ink-2">
@@ -458,7 +456,7 @@ function Presenca({ percentual }: { percentual: number }) {
   return (
     <div className="mt-5">
       <div className="flex items-baseline justify-between gap-3">
-        <span className="font-bold text-ink">Sua presença</span>
+        <span className="font-bold text-ink">Frequência</span>
         <span className={`font-extrabold ${ok ? "text-brand-700" : "text-accent-700"}`}>{valor}%</span>
       </div>
       <div
@@ -467,11 +465,11 @@ function Presenca({ percentual }: { percentual: number }) {
         aria-valuenow={valor}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-label="Sua presença no curso"
+        aria-label="Frequência no curso"
       >
         <div className={`h-full rounded-full ${ok ? "bg-brand-600" : "bg-accent-400"}`} style={{ width: `${valor}%` }} />
       </div>
-      {!ok ? <p className="hint mt-1.5">Para o certificado, a presença precisa ser de 100%.</p> : null}
+      {!ok ? <p className="hint mt-1.5">A certificação exige frequência de 100%.</p> : null}
     </div>
   );
 }

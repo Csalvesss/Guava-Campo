@@ -27,7 +27,7 @@ const titulos = localFont({
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://guavacampo.netlify.app";
 
 const descricao =
-  "Cursos gratuitos do SENAR-SP em São José dos Campos para produtores, trabalhadores rurais e suas famílias. Inscrição pelo celular, sem senha.";
+  "Cursos gratuitos do SENAR-SP em São José dos Campos para produtores, trabalhadores rurais e suas famílias. Consulte as turmas abertas e faça sua inscrição online.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

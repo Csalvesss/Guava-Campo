@@ -6,55 +6,73 @@ import { contato } from "@/lib/site-content";
 
 export const metadata: Metadata = {
   title: "Política de Cookies",
-  description: "O que o site dos cursos guarda no seu aparelho e como mudar a sua escolha.",
+  description:
+    "Cookies e tecnologias de armazenamento utilizados neste site, suas finalidades, prazos de retenção e como gerenciar o consentimento.",
 };
 
-type Item = { nome: string; tipo: "Necessário" | "Opcional"; para: string; tempo: string };
+type Item = {
+  nome: string;
+  tipo: "Necessário" | "Opcional";
+  finalidade: string;
+  tecnologia: string;
+  prazo: string;
+};
 
 const itens: Item[] = [
   {
-    nome: "Acesso às suas inscrições",
+    nome: "Acesso às inscrições",
     tipo: "Necessário",
-    para: "Guarda um código para você ver suas inscrições sem digitar o CPF de novo. Fica salvo como guava-campo-aluno-token-v1.",
-    tempo: "Até 180 dias, ou até você tocar em “Sair deste celular”.",
+    finalidade:
+      "Código de acesso assinado digitalmente que permite consultar as inscrições neste dispositivo sem informar novamente o CPF. Não contém CPF nem data de nascimento.",
+    tecnologia: "Armazenamento local do navegador (localStorage): guava-campo-aluno-token-v1",
+    prazo: "Até 180 dias, ou até o acesso ser encerrado em “Minhas inscrições”.",
   },
   {
-    nome: "Sua escolha sobre cookies",
+    nome: "Preferências de cookies",
     tipo: "Necessário",
-    para: "Lembra se você aceitou ou não a contagem de visitas. Fica salvo como guava-campo-cookie-consent-v1.",
-    tempo: "Até 12 meses, ou até esta política mudar.",
+    finalidade: "Registra a decisão sobre a medição de audiência e a versão desta política em que ela foi tomada.",
+    tecnologia: "Armazenamento local do navegador (localStorage): guava-campo-cookie-consent-v1",
+    prazo: "12 meses, ou até a atualização desta política.",
   },
   {
-    nome: "Entrada da equipe do sindicato",
+    nome: "Autenticação da equipe",
     tipo: "Necessário",
-    para: "Só para quem trabalha no sindicato e entra na área da equipe com a conta Google (Firebase Authentication).",
-    tempo: "Até a pessoa sair da área da equipe.",
+    finalidade:
+      "Mantém a sessão dos colaboradores do Sindicato Rural na área restrita. Não é utilizado por participantes dos cursos.",
+    tecnologia: "Firebase Authentication (Google), armazenado em IndexedDB",
+    prazo: "Até o encerramento da sessão.",
   },
   {
-    nome: "Contagem de visitas",
+    nome: "Medição de audiência",
     tipo: "Opcional",
-    para: "Conta as visitas e as páginas mais vistas, sem saber quem é você (Google Analytics). Usa cookies como _ga.",
-    tempo: "Até 2 anos. Só funciona se você deixar.",
+    finalidade:
+      "Gera estatísticas agregadas de visitas e de páginas acessadas. Os recursos de publicidade permanecem desativados.",
+    tecnologia: "Google Analytics 4: cookies _ga e _ga_<ID>",
+    prazo: "Até 2 anos. Ativado somente mediante consentimento.",
   },
 ];
 
 const sections: LegalSection[] = [
   {
-    id: "o-que-e",
-    title: "O que são cookies",
+    id: "definicoes",
+    title: "Definições",
     content: (
       <p>
-        Cookies são pequenas informações que o site guarda no seu celular ou computador. Este site também usa o
-        armazenamento do navegador, que funciona do mesmo jeito.
+        Cookies são pequenos arquivos de texto gravados pelo navegador no dispositivo do usuário. Este site também utiliza
+        tecnologias de armazenamento local do navegador (localStorage e IndexedDB), que têm finalidade equivalente e são
+        tratadas nesta política da mesma forma que os cookies.
       </p>
     ),
   },
   {
-    id: "o-que-guardamos",
-    title: "O que este site guarda",
+    id: "cookies-utilizados",
+    title: "Cookies utilizados",
     content: (
       <>
-        <p>Os itens necessários fazem o site funcionar e não podem ser desligados. O opcional só liga se você deixar.</p>
+        <p>
+          Os itens estritamente necessários são indispensáveis ao funcionamento do site e não dependem de consentimento. A
+          medição de audiência é opcional e somente é ativada com a sua autorização.
+        </p>
         <dl className="divide-y divide-line border-t border-line">
           {itens.map((item) => (
             <div key={item.nome} className="py-4">
@@ -64,8 +82,9 @@ const sections: LegalSection[] = [
                   {item.tipo}
                 </span>
               </dt>
-              <dd className="mt-1">{item.para}</dd>
-              <dd className="mt-1 text-[0.9375rem] text-ink-3">{item.tempo}</dd>
+              <dd className="mt-1">{item.finalidade}</dd>
+              <dd className="mt-1 text-[0.9375rem] text-ink-3">{item.tecnologia}</dd>
+              <dd className="text-[0.9375rem] text-ink-3">Prazo: {item.prazo}</dd>
             </div>
           ))}
         </dl>
@@ -73,35 +92,39 @@ const sections: LegalSection[] = [
     ),
   },
   {
-    id: "mudar",
-    title: "Como mudar a sua escolha",
+    id: "gerenciamento",
+    title: "Gerenciamento do consentimento",
     content: (
       <>
-        <p>Você pode mudar a qualquer momento. Recusar a contagem de visitas não atrapalha nada no site.</p>
+        <p>
+          O consentimento para a medição de audiência pode ser alterado ou revogado a qualquer momento. A recusa não afeta o
+          uso de nenhuma funcionalidade do site.
+        </p>
         <CookieSettingsButton className="btn btn-secondary" />
         <p>
-          Também dá para apagar tudo nas configurações do navegador. Nesse caso, para ver suas inscrições, você vai precisar
-          digitar o CPF e a data de nascimento de novo.
+          Os dados armazenados também podem ser excluídos pelas configurações do navegador. Nesse caso, será necessário
+          informar novamente o CPF e a data de nascimento para consultar as inscrições.
         </p>
       </>
     ),
   },
   {
-    id: "contato",
-    title: "Dúvidas",
+    id: "informacoes",
+    title: "Informações adicionais",
     content: (
       <>
         <p>
-          Fale com o {contato.nome} pelo e-mail <a href={`mailto:${contato.email}`}>{contato.email}</a>.
+          Dúvidas sobre esta política podem ser encaminhadas ao {contato.nome} pelo e-mail{" "}
+          <a href={`mailto:${contato.email}`}>{contato.email}</a>.
         </p>
         <p>
-          Veja também a <Link href="/politica-de-privacidade">Política de Privacidade</Link> e o{" "}
+          Consulte também a <Link href="/politica-de-privacidade">Política de Privacidade</Link> e o{" "}
           <a
             href="https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/guia-orientativo-cookies-e-protecao-de-dados-pessoais.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >
-            guia de cookies da ANPD
+            Guia Orientativo sobre Cookies e Proteção de Dados Pessoais da ANPD
           </a>
           .
         </p>
@@ -114,7 +137,7 @@ export default function PoliticaDeCookies() {
   return (
     <LegalPage
       title="Política de Cookies"
-      description="O que o site guarda no seu aparelho, para que serve e como mudar a sua escolha."
+      description="Cookies e tecnologias de armazenamento utilizados neste site, suas finalidades, prazos de retenção e como gerenciar o consentimento."
       updatedAt="7 de dezembro de 2026"
       sections={sections}
     />

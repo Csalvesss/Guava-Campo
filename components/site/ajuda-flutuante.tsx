@@ -16,17 +16,17 @@ export function AjudaFlutuante({ mensagem }: { mensagem?: string }) {
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-white/95 px-4 py-2 backdrop-blur sm:hidden">
         <a href={href} {...externo} className="btn btn-zap min-h-11 w-full">
           <MessageCircle className="size-5" aria-hidden />
-          {zap ? "Dúvidas? Chame no WhatsApp" : "Dúvidas? Veja os contatos"}
+          {zap ? "Atendimento pelo WhatsApp" : "Canais de atendimento"}
         </a>
       </div>
       <a
         href={href}
         {...externo}
         className="btn btn-zap fixed right-6 bottom-6 z-30 hidden rounded-full pr-5 pl-4 shadow-[var(--shadow-pop)] sm:inline-flex"
-        aria-label={zap ? "Pedir ajuda pelo WhatsApp do sindicato" : "Ver os contatos do sindicato"}
+        aria-label={zap ? "Atendimento pelo WhatsApp do Sindicato Rural" : "Canais de atendimento do Sindicato Rural"}
       >
         <MessageCircle className="size-6" aria-hidden />
-        Ajuda
+        Atendimento
       </a>
     </>
   );

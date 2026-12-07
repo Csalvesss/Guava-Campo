@@ -3,7 +3,7 @@ import { MinhasInscricoes } from "@/components/aluno/minhas-inscricoes";
 
 export const metadata: Metadata = {
   title: "Minhas inscrições",
-  description: "Veja suas inscrições nos cursos do SENAR-SP e baixe seus certificados. Não precisa de senha.",
+  description: "Consulte suas inscrições nos cursos do SENAR-SP e faça o download dos certificados.",
   robots: { index: false },
 };
 

@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const GET = rotaPublica<{ id: string }>(async ({ req, repo, segredo, params }) => {
   const token = tokenDoCabecalho(req);
   const alunoId = token ? verificarTokenAluno(token, segredo) : null;
-  if (!alunoId) return json({ ok: false, mensagem: "Acesso expirado. Consulte de novo." }, 401);
+  if (!alunoId) return json({ ok: false, mensagem: "Acesso expirado. Faça a consulta novamente com CPF e data de nascimento." }, 401);
 
   const arquivo = await arquivoDoCertificado(repo, params.id, alunoId);
   if (!arquivo) return json({ ok: false, mensagem: "Certificado não encontrado." }, 404);

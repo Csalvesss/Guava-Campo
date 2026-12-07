@@ -27,7 +27,7 @@ export const contato = {
 
 /** Link do WhatsApp do sindicato com mensagem pronta, ou null se o número não foi configurado. */
 export function linkWhatsappSindicato(
-  mensagem = "Olá! Vim pelo site dos cursos do SENAR e preciso de ajuda.",
+  mensagem = "Olá! Gostaria de informações sobre os cursos do SENAR-SP.",
 ): string | null {
   return contato.whatsapp ? linkWhatsapp(contato.whatsapp, mensagem) : null;
 }
@@ -49,57 +49,57 @@ export const cidadesDaRegiao = [
 export const passos: { titulo: string; texto: string }[] = [
   {
     titulo: "Escolha o curso",
-    texto: "Veja a data, o lugar e quantas vagas ainda têm.",
+    texto: "Confira datas, horários, local e vagas disponíveis.",
   },
   {
-    titulo: "Preencha seus dados",
-    texto: "Nome, CPF, data de nascimento e WhatsApp. Não precisa de senha.",
+    titulo: "Faça a inscrição",
+    texto: "Informe nome completo, CPF, data de nascimento e um telefone com WhatsApp para contato.",
   },
   {
-    titulo: "Receba a confirmação",
-    texto: "O sindicato confirma sua vaga pelo WhatsApp e passa os detalhes da turma.",
+    titulo: "Aguarde a confirmação",
+    texto: "O Sindicato Rural confirma a vaga e envia as orientações da turma pelo WhatsApp.",
   },
 ];
 
 export const faq: { pergunta: string; resposta: string }[] = [
   {
-    pergunta: "Quanto custa?",
+    pergunta: "Os cursos são gratuitos?",
     resposta:
-      "Nada. Os cursos do SENAR-SP são gratuitos para quem trabalha no campo e para a família. O sindicato organiza as turmas aqui em São José dos Campos.",
+      "Sim. Os cursos do SENAR-SP são gratuitos para produtores rurais, trabalhadores rurais e seus familiares. As turmas em São José dos Campos são organizadas pelo Sindicato Rural.",
   },
   {
-    pergunta: "Quem pode fazer os cursos?",
+    pergunta: "Quem pode participar?",
     resposta:
-      "Produtor rural, trabalhador rural e familiares deles. Na inscrição você marca em qual desses grupos se encaixa.",
+      "Produtores rurais, trabalhadores rurais e seus familiares. Na inscrição, o participante informa em qual dessas categorias se enquadra.",
   },
   {
-    pergunta: "Preciso criar conta ou senha?",
+    pergunta: "Quais dados são solicitados na inscrição?",
     resposta:
-      "Não. Você só informa nome, CPF, data de nascimento e WhatsApp. Para ver suas inscrições depois, basta o CPF e a data de nascimento.",
+      "Nome completo, CPF, data de nascimento, telefone com WhatsApp, categoria e município de residência. Esses dados são exigidos pelo SENAR-SP para o cadastro do participante.",
   },
   {
-    pergunta: "Como sei se minha vaga foi confirmada?",
+    pergunta: "Como sei se a minha vaga foi confirmada?",
     resposta:
-      "O sindicato avisa pelo WhatsApp. Você também pode ver a situação a qualquer hora em “Minhas inscrições”.",
+      "O Sindicato Rural informa a confirmação pelo WhatsApp. A situação da inscrição também pode ser consultada a qualquer momento em “Minhas inscrições”.",
   },
   {
-    pergunta: "Preciso ir em todas as aulas?",
+    pergunta: "A frequência é obrigatória?",
     resposta:
-      "Sim. Para receber o certificado do SENAR é preciso estar presente em todos os períodos do curso, de manhã e de tarde.",
+      "Sim. Para receber o certificado do SENAR-SP, é obrigatória a presença em 100% da carga horária, em todos os períodos do curso.",
   },
   {
     pergunta: "Como recebo o certificado?",
     resposta:
-      "Quando o certificado fica pronto, ele aparece em “Minhas inscrições” para baixar no celular. O sindicato também avisa.",
+      "Após a conclusão do curso e a emissão pelo SENAR-SP, o certificado fica disponível para download em “Minhas inscrições”. O Sindicato Rural também comunica a disponibilidade.",
   },
   {
-    pergunta: "Posso fazer o mesmo curso de novo?",
+    pergunta: "Posso repetir um curso?",
     resposta:
-      "Não. Cada pessoa faz o mesmo curso uma vez só. Também não dá para se inscrever em duas turmas com aula no mesmo dia.",
+      "Não. Cada participante pode realizar o mesmo curso apenas uma vez. Também não é permitida a inscrição em duas turmas com aulas no mesmo dia.",
   },
   {
-    pergunta: "Não consigo me inscrever pelo celular. E agora?",
+    pergunta: "É possível fazer a inscrição com o apoio do Sindicato?",
     resposta:
-      "Sem problema. Fale com o sindicato pelo WhatsApp ou vá até a sede: a equipe faz a inscrição para você.",
+      "Sim. A equipe do Sindicato Rural realiza a inscrição pelo WhatsApp ou presencialmente, na sede, no horário de atendimento.",
   },
 ];

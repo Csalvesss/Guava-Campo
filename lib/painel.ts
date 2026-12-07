@@ -263,35 +263,40 @@ export function situacaoDoCertificado(insc: Inscricao, cursoTerminou: boolean): 
 
 /* ---------------- Mensagens de WhatsApp ---------------- */
 
-const ASSINATURA = "Aqui é do Sindicato Rural de São José dos Campos.";
+/** Abertura de toda mensagem enviada pela equipe: "Olá, Maria. Esta é uma mensagem do Sindicato Rural…". */
+export function saudacaoDoSindicato(nomeCompleto: string): string {
+  return `Olá, ${primeiroNome(nomeCompleto)}. Esta é uma mensagem do Sindicato Rural de São José dos Campos.`;
+}
 
 export function mensagemParaAluno(insc: Inscricao, turma: Turma, enderecoDoSite?: string): string {
-  const nome = primeiroNome(insc.alunoNome);
+  const saudacao = saudacaoDoSindicato(insc.alunoNome);
   const quando = diasPorExtenso(turma.encontros);
   const horario = horarioDoDia(turma.encontros);
   const onde = [turma.local, turma.endereco].filter(Boolean).join(", ");
-  const minhas = enderecoDoSite ? `${enderecoDoSite}/minhas-inscricoes` : "no site, em Minhas inscrições";
+  const download = enderecoDoSite
+    ? `Para fazer o download, acesse ${enderecoDoSite}/minhas-inscricoes.`
+    : "O download pode ser feito no site, em “Minhas inscrições”.";
 
   switch (insc.status) {
     case "confirmada":
       return [
-        `Olá, ${nome}! ${ASSINATURA}`,
+        saudacao,
         `Sua vaga no curso ${turma.cursoNome} está confirmada.`,
         `Datas: ${quando}${horario ? `, das ${horario}` : ""}.`,
         `Local: ${onde}.`,
-        turma.whatsappGrupoUrl ? `Entre no grupo da turma: ${turma.whatsappGrupoUrl}` : null,
-        "Para receber o certificado é preciso estar em todas as aulas, de manhã e de tarde.",
+        turma.whatsappGrupoUrl ? `Grupo da turma: ${turma.whatsappGrupoUrl}` : null,
+        "Para receber o certificado, é obrigatória a presença em todas as aulas, nos períodos da manhã e da tarde.",
       ]
         .filter(Boolean)
         .join("\n");
     case "pendente":
-      return `Olá, ${nome}! ${ASSINATURA} Recebemos sua inscrição no curso ${turma.cursoNome} (${quando}). Logo confirmamos a sua vaga por aqui.`;
+      return `${saudacao} Recebemos sua inscrição no curso ${turma.cursoNome} (${quando}). A confirmação da vaga será enviada por este canal.`;
     case "lista_espera":
-      return `Olá, ${nome}! ${ASSINATURA} A turma do curso ${turma.cursoNome} está cheia e você está na lista de espera. Se abrir vaga, avisamos por aqui.`;
+      return `${saudacao} As vagas do curso ${turma.cursoNome} estão preenchidas e sua inscrição está na lista de espera. Em caso de desistência, entraremos em contato por este canal.`;
     case "concluida":
-      return `Olá, ${nome}! ${ASSINATURA} Seu certificado do curso ${turma.cursoNome} está pronto. Para baixar: ${minhas}`;
+      return `${saudacao} Seu certificado do curso ${turma.cursoNome} está disponível. ${download}`;
     default:
-      return `Olá, ${nome}! ${ASSINATURA} É sobre o curso ${turma.cursoNome}.`;
+      return `${saudacao} Entramos em contato a respeito do curso ${turma.cursoNome}.`;
   }
 }
 
@@ -311,9 +316,9 @@ export interface Pendencia {
 const PESO_TOM: Record<Pendencia["tom"], number> = { vermelho: 0, amarelo: 1, azul: 2 };
 
 function quandoComeca(dias: number): string {
-  if (dias === 0) return "começa hoje";
-  if (dias === 1) return "começa amanhã";
-  return `começa em ${dias} dias`;
+  if (dias === 0) return "início hoje";
+  if (dias === 1) return "início amanhã";
+  return `início em ${dias} dias`;
 }
 
 /** O que a equipe precisa resolver, do mais urgente para o menos. */
@@ -336,7 +341,7 @@ export function pendencias(turmas: Turma[], inscricoes: Inscricao[], hoje: Date 
         tom: vencido || prazo.situacao === "urgente" ? "vermelho" : prazo.situacao === "atencao" ? "amarelo" : "azul",
         titulo: vencido ? "Prestação de contas vencida" : `Prestação de contas: ${textoDoPrazo(prazo).texto.toLowerCase()}`,
         texto: vencido
-          ? `${nome}. O prazo era ${diaParaBr(prazo.prazo)} e o SICP fica bloqueado até enviar.`
+          ? `${nome}. O prazo venceu em ${diaParaBr(prazo.prazo)}; o SICP permanece bloqueado até o envio.`
           : `${nome}. Prazo: ${diaParaBr(prazo.prazo)}.`,
         href: `${base}?aba=prestacao`,
         acao: "Abrir prestação",
@@ -394,10 +399,10 @@ export function pendencias(turmas: Turma[], inscricoes: Inscricao[], hoje: Date 
       lista.push({
         id: `espera-${turma.id}`,
         tom: "azul",
-        titulo: `Abriu vaga e há ${plural(espera, "pessoa", "pessoas")} na lista de espera`,
+        titulo: `Vaga disponível e ${plural(espera, "pessoa", "pessoas")} na lista de espera`,
         texto: nome,
         href: base,
-        acao: "Chamar da lista",
+        acao: "Convocar da lista",
         ordem: 3,
       });
     }

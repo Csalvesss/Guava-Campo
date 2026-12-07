@@ -69,10 +69,10 @@ function sessaoInicial(modo: ModoSistema): Sessao {
 }
 
 const MENSAGENS_LOGIN: Record<string, string> = {
-  "auth/popup-blocked": "O navegador bloqueou a janela de login. Permita janelas (pop-ups) para este site e tente de novo.",
+  "auth/popup-blocked": "O navegador bloqueou a janela de login. Permita janelas (pop-ups) para este site e tente novamente.",
   "auth/unauthorized-domain":
     "Este endereço ainda não foi autorizado no Firebase (Authentication › Settings › Authorized domains).",
-  "auth/network-request-failed": "Sem conexão com a internet. Confira e tente de novo.",
+  "auth/network-request-failed": "Sem conexão com a internet. Verifique a conexão e tente novamente.",
   "auth/operation-not-allowed": "O login com Google ainda não foi ativado no Firebase (Authentication › Sign-in method).",
 };
 
@@ -171,7 +171,7 @@ export function PainelProvider({ modo, children }: { modo: ModoSistema; children
     } catch (erro) {
       const codigo = (erro as { code?: string }).code ?? "";
       if (codigo === "auth/popup-closed-by-user" || codigo === "auth/cancelled-popup-request") return null;
-      return MENSAGENS_LOGIN[codigo] ?? "Não foi possível entrar agora. Tente de novo.";
+      return MENSAGENS_LOGIN[codigo] ?? "Não foi possível entrar. Tente novamente.";
     }
   }, []);
 

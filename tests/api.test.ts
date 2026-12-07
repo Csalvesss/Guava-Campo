@@ -60,7 +60,7 @@ describe("site público", () => {
 
     const errada = await inscrever(pedido("/api/inscricoes", { corpo: { ...dados, cpf: "123" } }), contexto);
     expect(errada.status).toBe(400);
-    expect((await errada.json()).erros).toEqual([{ campo: "cpf", mensagem: "CPF inválido. Confira os 11 números." }]);
+    expect((await errada.json()).erros).toEqual([{ campo: "cpf", mensagem: "CPF inválido. Verifique os 11 dígitos." }]);
   });
 
   it("recusa envio que não é JSON ou que é grande demais", async () => {

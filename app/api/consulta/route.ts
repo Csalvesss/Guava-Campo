@@ -30,7 +30,7 @@ export const POST = rotaPublica(async ({ req, repo, segredo }) => {
 export const GET = rotaPublica(async ({ req, repo, segredo }) => {
   const token = tokenDoCabecalho(req);
   const alunoId = token ? verificarTokenAluno(token, segredo) : null;
-  if (!alunoId) return json({ ok: false, mensagem: "Acesso expirado. Consulte de novo com CPF e data de nascimento." }, 401);
+  if (!alunoId) return json({ ok: false, mensagem: "Acesso expirado. Consulte novamente com CPF e data de nascimento." }, 401);
 
   const aluno = await consultarPorAlunoId(repo, alunoId);
   if (!aluno) return json({ ok: false, mensagem: "Cadastro não encontrado." }, 404);

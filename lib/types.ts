@@ -173,9 +173,9 @@ export const categoriaLabels: Record<CategoriaAluno, string> = {
 };
 
 export const categoriaDescricoes: Record<CategoriaAluno, string> = {
-  produtor: "Dono, arrendatário, parceiro ou meeiro de propriedade rural.",
-  trabalhador: "Trabalha em propriedade rural, com ou sem carteira assinada.",
-  familiar: "Filho, cônjuge ou outro parente de produtor ou de trabalhador rural.",
+  produtor: "Proprietário, arrendatário, parceiro ou meeiro de imóvel rural.",
+  trabalhador: "Exerce atividade no meio rural, com ou sem registro em carteira.",
+  familiar: "Cônjuge, filho ou outro familiar de produtor ou de trabalhador rural.",
 };
 
 export const turmaStatusLabels: Record<TurmaStatus, string> = {
@@ -193,7 +193,7 @@ export const inscricaoStatusLabels: Record<InscricaoStatus, string> = {
   lista_espera: "Lista de espera",
   concluida: "Concluída",
   reprovada: "Não aprovado",
-  desistente: "Desistiu",
+  desistente: "Desistente",
 };
 
 export const cursoTipoLabels: Record<CursoTipo, string> = {

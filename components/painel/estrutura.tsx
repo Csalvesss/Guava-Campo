@@ -58,7 +58,7 @@ function Moldura({ email, children }: { email: string | null; children: ReactNod
       <div className="mx-auto max-w-xl px-4 py-16">
         <MensagemDeFalha falha={falhaAoCarregar} />
         <button type="button" className="btn btn-secondary mt-4" onClick={() => void recarregar()}>
-          Tentar de novo
+          Tentar novamente
         </button>
       </div>
     );
@@ -117,7 +117,7 @@ function Moldura({ email, children }: { email: string | null; children: ReactNod
             </div>
           ) : null}
           <Link href="/" className="block font-semibold text-brand-200 hover:text-white">
-            Ver o site dos alunos
+            Ver o site público
           </Link>
         </div>
       </aside>
@@ -189,7 +189,7 @@ function FaixaDeDemonstracao() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-1 px-4 py-2.5 text-[0.9375rem] font-semibold sm:px-6 lg:px-10">
         <span className="flex items-center gap-2">
           <FlaskConical className="size-4 shrink-0" aria-hidden />
-          Demonstração: pessoas e turmas fictícias, sem login.
+          Ambiente de demonstração: turmas e pessoas fictícias, acesso sem login.
         </span>
         <button
           type="button"
@@ -199,7 +199,7 @@ function FaixaDeDemonstracao() {
         >
           {pendente ? "Restaurando…" : "Restaurar dados de exemplo"}
         </button>
-        {falhou ? <span className="text-red-700">Não deu para restaurar agora.</span> : null}
+        {falhou ? <span className="text-red-700">Não foi possível restaurar os dados. Tente novamente.</span> : null}
       </div>
     </div>
   );
@@ -255,7 +255,7 @@ function TelaDeEntrada() {
   return (
     <TelaDeAcesso>
       <h1 className="text-[1.875rem]">Painel do sindicato</h1>
-      <p className="mt-2 text-ink-2">Entre com a conta Google da equipe para cuidar das turmas, inscrições e da prestação de contas.</p>
+      <p className="mt-2 text-ink-2">Acesso restrito à equipe do Sindicato Rural, para a gestão de turmas, inscrições e prestação de contas.</p>
       <BotaoCarregando pendente={pendente} onClick={() => void aoEntrar()} className="btn btn-primary btn-lg mt-7 w-full">
         {pendente ? null : (
           <span className="grid size-7 place-items-center rounded-full bg-white">
@@ -269,7 +269,7 @@ function TelaDeEntrada() {
           {erro}
         </Mensagem>
       ) : null}
-      <p className="hint mt-5">Só entram os e-mails que o sindicato autorizou.</p>
+      <p className="hint mt-5">O acesso é liberado apenas para e-mails autorizados pelo Sindicato.</p>
     </TelaDeAcesso>
   );
 }
@@ -286,7 +286,7 @@ function TelaSemAcesso({ email, mensagem }: { email: string | null; mensagem: st
       ) : null}
       <p className="mt-2 text-ink-2">{mensagem}</p>
       <p className="hint mt-4">
-        Quem cuida do sistema pode liberar este e-mail na variável ADMIN_EMAILS do Netlify.
+        O administrador do sistema pode liberar este e-mail na variável ADMIN_EMAILS do Netlify.
       </p>
       <button type="button" onClick={() => void sair()} className="btn btn-secondary btn-lg mt-6 w-full">
         Entrar com outra conta

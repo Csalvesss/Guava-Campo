@@ -28,14 +28,14 @@ export function AbaInscritos({ turma, inscricoes, aoInscrever }: { turma: Turma;
     {
       status: "pendente",
       titulo: "Para confirmar",
-      dica: "Na ordem de prioridade: produtor, familiar e trabalhador. Depois, quem se inscreveu primeiro.",
+      dica: "Ordem de prioridade: produtor, familiar e trabalhador; em seguida, por data de inscrição.",
       lista: ordenarFilaPorPrioridade(doStatus("pendente")),
     },
     { status: "confirmada", titulo: "Confirmados", lista: ordenarPorNome(doStatus("confirmada")) },
     {
       status: "lista_espera",
       titulo: "Lista de espera",
-      dica: vagas > 0 ? `Há ${vagas} ${vagas === 1 ? "vaga livre" : "vagas livres"}: chame quem está na frente.` : undefined,
+      dica: vagas > 0 ? `Há ${vagas} ${vagas === 1 ? "vaga disponível" : "vagas disponíveis"}: convoque os primeiros da lista.` : undefined,
       lista: ordenarFilaPorPrioridade(doStatus("lista_espera")),
     },
     { status: "concluida", titulo: "Concluíram", lista: ordenarPorNome(doStatus("concluida")) },
@@ -47,8 +47,8 @@ export function AbaInscritos({ turma, inscricoes, aoInscrever }: { turma: Turma;
   if (inscricoes.length === 0) {
     return (
       <Vazio
-        titulo="Ninguém inscrito ainda"
-        texto="As inscrições feitas no site aparecem aqui. Para quem liga ou vai à sede, use “Inscrever aluno”."
+        titulo="Nenhum inscrito"
+        texto="As inscrições realizadas pelo site são listadas aqui. Para inscrições por telefone ou na sede, use “Inscrever aluno”."
         acao={
           aoInscrever ? (
             <button type="button" onClick={aoInscrever} className="btn btn-primary">

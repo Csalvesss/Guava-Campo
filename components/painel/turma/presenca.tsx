@@ -75,10 +75,10 @@ export function AbaPresenca({ turma, inscricoes }: { turma: Turma; inscricoes: I
   const atualizar = useAtualizarInscricao();
 
   if (lista.length === 0) {
-    return <Vazio titulo="Ninguém confirmado ainda" texto="A lista de presença aparece quando houver inscrições confirmadas." />;
+    return <Vazio titulo="Nenhum aluno confirmado" texto="A lista de presença é exibida quando houver inscrições confirmadas." />;
   }
   if (dias.length === 0) {
-    return <Vazio titulo="A turma ainda não tem dias de aula" texto="Coloque as datas em “Editar turma”." />;
+    return <Vazio titulo="A turma não possui dias de aula cadastrados" texto="Cadastre as datas em “Editar turma”." />;
   }
 
   const dia = dias.find((d) => d.dia === diaEscolhido) ?? dias[0];
@@ -186,7 +186,7 @@ export function AbaPresenca({ turma, inscricoes }: { turma: Turma; inscricoes: I
 
       {futuro ? (
         <Mensagem tom="aviso" className="mt-4">
-          Este dia ainda não chegou. A presença é lançada a partir do dia da aula.
+          A presença pode ser lançada a partir do dia da aula.
         </Mensagem>
       ) : null}
 
@@ -198,7 +198,7 @@ export function AbaPresenca({ turma, inscricoes }: { turma: Turma; inscricoes: I
               <div className="min-w-0">
                 <p className="font-bold text-ink">{i.alunoNome}</p>
                 <p className="text-sm text-ink-3 tabular-nums">
-                  {i.evadido ? "Evadido ou desligado" : `Veio em ${periodosDoAluno(turma, i)}`}
+                  {i.evadido ? "Evadido ou desligado" : `Presente em ${periodosDoAluno(turma, i)}`}
                 </p>
               </div>
               <div className="flex gap-2">
@@ -369,7 +369,7 @@ function LinhaDeAprovacao({ turma, inscricao, terminou }: { turma: Turma; inscri
             onChange={(e) => void mudar({ evadido: e.target.checked })}
             className="size-5 accent-red-600"
           />
-          Evadiu ou foi desligado
+          Evadido ou desligado
         </label>
         <Status tom={resultado.tom} className="lg:w-28">
           {resultado.texto}

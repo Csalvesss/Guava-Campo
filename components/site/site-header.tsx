@@ -5,7 +5,7 @@ import { Brand } from "@/components/ui/brand";
 const links = [
   { href: "/#cursos", label: "Cursos" },
   { href: "/#como-funciona", label: "Como funciona" },
-  { href: "/#duvidas", label: "Dúvidas" },
+  { href: "/#duvidas", label: "Perguntas frequentes" },
 ];
 
 export function SiteHeader() {

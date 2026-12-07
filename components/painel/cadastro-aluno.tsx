@@ -21,7 +21,7 @@ type CampoDoCadastro = "nome" | "cpf" | "dataNascimento" | "telefone" | "categor
 export function CadastroDeAluno({ aberta, aoFechar }: { aberta: boolean; aoFechar: () => void }) {
   const [rodada, setRodada] = useState(0);
   return (
-    <Janela aberta={aberta} aoFechar={aoFechar} titulo="Cadastrar aluno" descricao="Para guardar os dados de quem ainda não escolheu a turma." larga>
+    <Janela aberta={aberta} aoFechar={aoFechar} titulo="Cadastrar aluno" descricao="Registro de interessados que ainda não escolheram uma turma." larga>
       <Formulario key={rodada} aoFechar={aoFechar} aoRecomecar={() => setRodada((r) => r + 1)} />
     </Janela>
   );
@@ -47,13 +47,13 @@ function Formulario({ aoFechar, aoRecomecar }: { aoFechar: () => void; aoRecomec
   async function enviar(evento: FormEvent) {
     evento.preventDefault();
     const e: Partial<Record<CampoDoCadastro, string>> = {};
-    if (!normalizarNome(nome)) e.nome = "Escreva o nome completo, como no documento.";
-    if (!cpfValido(cpf)) e.cpf = "CPF inválido. Confira os 11 números.";
-    if (nascimento.trim() && !parseDataNascimento(nascimento)) e.dataNascimento = "Data inválida. Use dia/mês/ano.";
+    if (!normalizarNome(nome)) e.nome = "Informe o nome completo, conforme o documento.";
+    if (!cpfValido(cpf)) e.cpf = "CPF inválido. Verifique os 11 dígitos.";
+    if (nascimento.trim() && !parseDataNascimento(nascimento)) e.dataNascimento = "Data inválida. Use o formato dd/mm/aaaa.";
     if (!normalizarTelefone(telefone)) e.telefone = "Telefone com DDD, por exemplo (12) 98111-2233.";
-    if (!categoria) e.categoria = "Escolha uma das opções.";
-    if (!municipio.trim()) e.municipio = "Informe a cidade.";
-    if (!autorizou) e.autorizou = "Confirme que o aluno autorizou.";
+    if (!categoria) e.categoria = "Selecione uma das opções.";
+    if (!municipio.trim()) e.municipio = "Informe o município.";
+    if (!autorizou) e.autorizou = "Confirme a autorização do aluno.";
     setErros(e);
     if (Object.keys(e).length > 0) return;
 
@@ -142,7 +142,7 @@ function Formulario({ aoFechar, aoRecomecar }: { aoFechar: () => void; aoRecomec
             />
           )}
         </Campo>
-        <Campo rotulo="Cidade onde mora" erro={erros.municipio}>
+        <Campo rotulo="Município de residência" erro={erros.municipio}>
           {(p) => (
             <>
               <input {...p} className="input" value={municipio} onChange={(e) => setMunicipio(e.target.value)} list={`${uid}-cidades`} />
@@ -172,7 +172,7 @@ function Formulario({ aoFechar, aoRecomecar }: { aoFechar: () => void; aoRecomec
           Associado ao sindicato
         </Caixa>
         <div>
-          <Caixa marcada={autorizou} aoMudar={setAutorizou} dica="Os dados ficam com o sindicato e o SENAR-SP, só para os cursos.">
+          <Caixa marcada={autorizou} aoMudar={setAutorizou} dica="Os dados são utilizados pelo Sindicato e pelo SENAR-SP exclusivamente para os cursos.">
             O aluno autorizou o cadastro
           </Caixa>
           {erros.autorizou ? <p className="field-error">{erros.autorizou}</p> : null}

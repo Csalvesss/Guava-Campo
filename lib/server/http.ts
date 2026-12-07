@@ -28,8 +28,9 @@ export function respostaDeErro(erro: unknown): Response {
   return json(
     {
       ok: false,
-      titulo: "Algo deu errado",
-      mensagem: "Não foi possível concluir agora. Tente de novo em alguns minutos ou fale com o sindicato pelo WhatsApp.",
+      titulo: "Erro inesperado",
+      mensagem:
+        "Não foi possível concluir a operação. Tente novamente em alguns minutos ou entre em contato com o Sindicato Rural.",
     },
     500,
   );
@@ -39,8 +40,8 @@ export function respostaSistemaDesligado(): Response {
   return json(
     {
       ok: false,
-      titulo: "Inscrições online em preparação",
-      mensagem: "O sistema ainda está sendo configurado. Para se inscrever, fale com o sindicato pelo WhatsApp.",
+      titulo: "Inscrições online indisponíveis",
+      mensagem: "O sistema de inscrições online está em implantação. Para se inscrever, entre em contato com o Sindicato Rural.",
     },
     503,
   );
@@ -50,8 +51,8 @@ export function respostaMuitasTentativas(): Response {
   return json(
     {
       ok: false,
-      titulo: "Muitas tentativas",
-      mensagem: "Espere alguns minutos e tente de novo. Se precisar, fale com o sindicato pelo WhatsApp.",
+      titulo: "Limite de tentativas atingido",
+      mensagem: "Por segurança, aguarde alguns minutos antes de tentar novamente. Se precisar, entre em contato com o Sindicato Rural.",
     },
     429,
     { "Retry-After": "600" },

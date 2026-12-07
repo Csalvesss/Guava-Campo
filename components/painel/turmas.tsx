@@ -103,7 +103,7 @@ export function ListaDeTurmas() {
         <div className="mt-6">
           <Vazio
             titulo={busca ? "Nenhuma turma encontrada" : `Nenhuma turma em “${ROTULOS[aba]}”`}
-            texto={busca ? "Confira o nome do curso ou tente outra palavra." : undefined}
+            texto={busca ? "Verifique o nome do curso ou tente outro termo." : undefined}
             acao={
               aba === "proximas" && !busca ? (
                 <Link href="/sindicato/turmas/nova" className="btn btn-primary">

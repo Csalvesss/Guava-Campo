@@ -128,15 +128,15 @@ function montarEncontros(v: Valores) {
 
 function validar(v: Valores): Erros {
   const e: Erros = {};
-  if (v.cursoNome.trim().length < 3) e.cursoNome = "Escreva o nome do curso.";
-  if (!v.local.trim()) e.local = "Informe onde vão ser as aulas.";
+  if (v.cursoNome.trim().length < 3) e.cursoNome = "Informe o nome do curso.";
+  if (!v.local.trim()) e.local = "Informe o local das aulas.";
   const usados = v.dias.filter((d) => d.dia);
-  if (usados.length === 0) e.dias = "Coloque pelo menos um dia de aula.";
+  if (usados.length === 0) e.dias = "Inclua pelo menos um dia de aula.";
   else if (new Set(usados.map((d) => d.dia)).size !== usados.length) e.dias = "Há dois dias com a mesma data.";
   const usaManha = usados.some((d) => d.periodo !== "tarde");
   const usaTarde = usados.some((d) => d.periodo !== "manha");
-  if (usaManha && horasDoPeriodo(faixa(v.manhaInicio, v.manhaFim)) <= 0) e.manhaInicio = "O fim da manhã tem que ser depois do começo.";
-  if (usaTarde && horasDoPeriodo(faixa(v.tardeInicio, v.tardeFim)) <= 0) e.tardeInicio = "O fim da tarde tem que ser depois do começo.";
+  if (usaManha && horasDoPeriodo(faixa(v.manhaInicio, v.manhaFim)) <= 0) e.manhaInicio = "O término da manhã deve ser posterior ao início.";
+  if (usaTarde && horasDoPeriodo(faixa(v.tardeInicio, v.tardeFim)) <= 0) e.tardeInicio = "O término da tarde deve ser posterior ao início.";
   const capacidade = Number(v.capacidade);
   if (!Number.isInteger(capacidade) || capacidade < 1 || capacidade > 500) e.capacidade = "Use um número de 1 a 500.";
   if (v.minParticipantes) {
@@ -236,7 +236,7 @@ export function FormularioDeTurma({ turma }: { turma?: Turma }) {
   return (
     <Pagina
       titulo={turma ? "Editar turma" : "Nova turma"}
-      descricao={turma ? turma.cursoNome : "Os dados aparecem no site para os alunos e ajudam na prestação de contas."}
+      descricao={turma ? turma.cursoNome : "As informações são exibidas no site e utilizadas na prestação de contas."}
       voltar={{ href: voltar, rotulo: turma ? "Voltar para a turma" : "Todas as turmas" }}
     >
       <form onSubmit={(e) => void salvar(e)} noValidate className="space-y-6">
@@ -246,7 +246,7 @@ export function FormularioDeTurma({ turma }: { turma?: Turma }) {
               falha={{
                 ok: false,
                 status: 400,
-                titulo: "Confira os campos marcados",
+                titulo: "Verifique os campos indicados",
                 mensagem: Object.values(erros).join(" "),
               }}
             />
@@ -254,7 +254,7 @@ export function FormularioDeTurma({ turma }: { turma?: Turma }) {
         </div>
 
         <Secao titulo="Curso">
-          <Campo rotulo="Nome do curso" erro={erros.cursoNome} dica="Como está no catálogo do SENAR-SP.">
+          <Campo rotulo="Nome do curso" erro={erros.cursoNome} dica="Conforme o catálogo do SENAR-SP.">
             {(p) => (
               <>
                 <input
@@ -289,7 +289,7 @@ export function FormularioDeTurma({ turma }: { turma?: Turma }) {
               {(p) => <input {...p} className="input" value={v.eixo} onChange={(e) => mudar("eixo", e.target.value)} />}
             </Campo>
           </div>
-          <Campo rotulo="Sobre o curso" dica="Aparece no site. Escreva em poucas linhas o que o aluno vai aprender.">
+          <Campo rotulo="Sobre o curso" dica="Exibida no site. Descreva brevemente o conteúdo do curso.">
             {(p) => (
               <textarea
                 {...p}
@@ -367,7 +367,7 @@ export function FormularioDeTurma({ turma }: { turma?: Turma }) {
                 />
               )}
             </Campo>
-            <Campo rotulo="Situação" dica="Mobilização: juntando interessados antes de pedir ao SENAR.">
+            <Campo rotulo="Situação" dica="Mobilização: reunião de interessados antes da solicitação ao SENAR.">
               {(p) => (
                 <select {...p} className="input" value={v.status} onChange={(e) => mudar("status", e.target.value as TurmaStatus)}>
                   {STATUS_DO_FORM.map((s) => (
@@ -383,16 +383,16 @@ export function FormularioDeTurma({ turma }: { turma?: Turma }) {
             <Caixa
               marcada={v.publicadaNoPortal}
               aoMudar={(x) => mudar("publicadaNoPortal", x)}
-              dica="Os alunos veem a turma e se inscrevem pelo celular."
+              dica="A turma fica visível no site e recebe inscrições online."
             >
               Mostrar no site
             </Caixa>
             <Caixa
               marcada={v.confirmacaoAutomatica}
               aoMudar={(x) => mudar("confirmacaoAutomatica", x)}
-              dica="Quem se inscreve já fica confirmado, até lotar. Depois, vai para a lista de espera."
+              dica="As inscrições são confirmadas automaticamente até o limite de vagas. As demais seguem para a lista de espera."
             >
-              Confirmar sozinho
+              Confirmação automática
             </Caixa>
           </div>
           <Campo rotulo="Link do grupo do WhatsApp da turma" dica="Opcional. O aluno confirmado vê o link em Minhas inscrições.">
@@ -443,7 +443,7 @@ export function FormularioDeTurma({ turma }: { turma?: Turma }) {
           </Campo>
         </Secao>
 
-        <Secao titulo="SENAR e SICP" descricao="Não aparece no site. Ajuda a achar a turma no SICP e na prestação de contas.">
+        <Secao titulo="SENAR e SICP" descricao="Uso interno. Facilita a localização da turma no SICP e a prestação de contas.">
           <div className="grid gap-5 sm:grid-cols-2">
             <Campo rotulo="Instrutor">
               {(p) => <input {...p} className="input" value={v.instrutorNome} onChange={(e) => mudar("instrutorNome", e.target.value)} />}
@@ -480,7 +480,7 @@ export function FormularioDeTurma({ turma }: { turma?: Turma }) {
 
         <div className="sticky bottom-20 z-20 flex flex-wrap items-center gap-2 rounded-2xl bg-white/95 p-3 shadow-[var(--shadow-pop)] backdrop-blur lg:bottom-4">
           <BotaoCarregando type="submit" pendente={pendente} className="btn btn-primary btn-lg">
-            {turma ? "Salvar mudanças" : "Criar turma"}
+            {turma ? "Salvar alterações" : "Criar turma"}
           </BotaoCarregando>
           <Link href={voltar} className="btn btn-ghost btn-lg">
             Cancelar
@@ -579,7 +579,7 @@ function Gerador({ hoje, aoGerar }: { hoje: string; aoGerar: (dias: DiaDoForm[])
         <Campo rotulo="Primeiro dia">
           {(p) => <input {...p} type="date" min={hoje} className="input input-sm" value={inicio} onChange={(e) => setInicio(e.target.value)} />}
         </Campo>
-        <Campo rotulo="Quantos dias">
+        <Campo rotulo="Quantidade de dias">
           {(p) => (
             <input
               {...p}
@@ -594,8 +594,8 @@ function Gerador({ hoje, aoGerar }: { hoje: string; aoGerar: (dias: DiaDoForm[])
           {(p) => (
             <select {...p} className="input input-sm" value={periodo} onChange={(e) => setPeriodo(e.target.value as Periodo)}>
               <option value="inteiro">Manhã e tarde</option>
-              <option value="manha">Só manhã</option>
-              <option value="tarde">Só tarde</option>
+              <option value="manha">Somente manhã</option>
+              <option value="tarde">Somente tarde</option>
             </select>
           )}
         </Campo>
@@ -608,7 +608,7 @@ function Gerador({ hoje, aoGerar }: { hoje: string; aoGerar: (dias: DiaDoForm[])
             onChange={(e) => setPularFimDeSemana(e.target.checked)}
             className="size-5 accent-brand-600"
           />
-          Pular sábado e domingo
+          Excluir sábados e domingos
         </label>
         <button type="button" onClick={gerar} disabled={!inicio} className="btn btn-secondary btn-sm">
           Preencher os dias
@@ -632,7 +632,7 @@ function ListaDeDias({ dias, erro, aoMudar }: { dias: DiaDoForm[]; erro?: string
     <div>
       <p className="label text-[0.9375rem]">Dias de aula</p>
       {dias.length === 0 ? (
-        <p className="text-ink-3">Nenhum dia ainda. Use “Preencher dias seguidos” ou adicione um por um.</p>
+        <p className="text-ink-3">Nenhum dia cadastrado. Use “Preencher dias seguidos” ou adicione os dias individualmente.</p>
       ) : (
         <ol className="space-y-2">
           {dias.map((d, i) => (
@@ -658,14 +658,14 @@ function ListaDeDias({ dias, erro, aoMudar }: { dias: DiaDoForm[]; erro?: string
                 onChange={(e) => trocar(d.chave, { periodo: e.target.value as Periodo })}
               >
                 <option value="inteiro">Manhã e tarde</option>
-                <option value="manha">Só manhã</option>
-                <option value="tarde">Só tarde</option>
+                <option value="manha">Somente manhã</option>
+                <option value="tarde">Somente tarde</option>
               </select>
               <button
                 type="button"
                 onClick={() => aoMudar(dias.filter((x) => x.chave !== d.chave))}
                 className="grid size-11 shrink-0 place-items-center rounded-xl text-ink-3 hover:bg-red-50 hover:text-red-700"
-                aria-label={`Tirar o dia ${i + 1}`}
+                aria-label={`Remover o dia ${i + 1}`}
               >
                 <X className="size-5" aria-hidden />
               </button>
@@ -703,28 +703,28 @@ function Apagar({ turma }: { turma: Turma }) {
   return (
     <section className="mt-12 border-t border-line pt-8" aria-labelledby="apagar">
       <h2 id="apagar" className="text-xl">
-        Apagar turma
+        Excluir turma
       </h2>
       {temInscricoes ? (
         <p className="mt-1 text-ink-2">
-          Esta turma tem inscrições, então não pode ser apagada. Para encerrar, mude a situação para Cancelada.
+          Turmas com inscrições não podem ser excluídas. Para encerrar esta turma, altere a situação para Cancelada.
         </p>
       ) : (
         <>
-          <p className="mt-1 text-ink-2">Some do painel e do site. Só dá para apagar turma sem inscrições.</p>
+          <p className="mt-1 text-ink-2">A turma será removida do painel e do site. Esta ação não pode ser desfeita.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {confirmando ? (
               <>
                 <BotaoCarregando pendente={pendente} onClick={() => void apagar()} className="btn btn-danger">
-                  Sim, apagar esta turma
+                  Confirmar exclusão
                 </BotaoCarregando>
                 <button type="button" onClick={() => setConfirmando(false)} className="btn btn-ghost">
-                  Não apagar
+                  Cancelar
                 </button>
               </>
             ) : (
               <button type="button" onClick={() => setConfirmando(true)} className="btn btn-danger">
-                Apagar turma
+                Excluir turma
               </button>
             )}
           </div>

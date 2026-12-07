@@ -187,7 +187,7 @@ describe("quem pode se inscrever", () => {
     const antonio = estado.alunos.find((a) => a.id === "demo-aluno-antonio")!;
     const novaTurma = { ...turmaDe(estado, "demo-motosserra"), id: "nova", status: "confirmada" as const };
     expect(motivoBloqueioInscricao(antonio, novaTurma, estado.inscricoes, estado.turmas)).toBe(
-      "Este CPF já concluiu este curso. Cada pessoa faz o mesmo curso uma vez só.",
+      "Este CPF já concluiu este curso. Cada participante pode realizar o mesmo curso apenas uma vez.",
     );
   });
 
@@ -195,7 +195,7 @@ describe("quem pode se inscrever", () => {
     const estado = estadoDeTeste();
     const maria = estado.alunos.find((a) => a.id === "demo-aluno-maria")!;
     const outraHorta = { ...turmaDe(estado, "demo-horta"), id: "outra-horta" };
-    const mensagem = "Este CPF já tem uma inscrição neste curso.";
+    const mensagem = "Este CPF já possui inscrição neste curso.";
     expect(motivoBloqueioInscricao(maria, outraHorta, estado.inscricoes, estado.turmas)).toBe(mensagem);
     const recadastrada = { id: "outro-id", cpf: maria.cpf.replace(/\D/g, ""), cursosConcluidos: [] };
     expect(motivoBloqueioInscricao(recadastrada, outraHorta, estado.inscricoes, estado.turmas)).toBe(mensagem);
@@ -221,7 +221,7 @@ describe("quem pode se inscrever", () => {
       encontros: gerarEncontros({ inicio: diaDaHorta, quantidade: 1, pularFimDeSemana: false, ...DIA_INTEIRO }),
     };
     expect(motivoBloqueioInscricao(jose, mesmoDia, estado.inscricoes, estado.turmas)).toBe(
-      `Este CPF já está inscrito em "Horticultura orgânica" no dia ${diaParaBr(diaDaHorta)}. Não dá para fazer duas turmas no mesmo dia.`,
+      `Este CPF já está inscrito em “Horticultura orgânica” no dia ${diaParaBr(diaDaHorta)}. Não é permitida a inscrição em duas turmas com aulas no mesmo dia.`,
     );
   });
 

@@ -97,7 +97,7 @@ export function AcoesDaInscricao({ inscricao, turma, vagas }: { inscricao: Inscr
             onClick={() => void mudar("voltar", { status: "pendente" })}
             className="btn btn-secondary btn-sm"
           >
-            Voltar para a fila
+            Voltar para análise
           </BotaoCarregando>
         ) : null}
         {turma && status !== "desistente" ? <BotaoWhatsapp inscricao={inscricao} turma={turma} /> : null}
@@ -108,11 +108,11 @@ export function AcoesDaInscricao({ inscricao, turma, vagas }: { inscricao: Inscr
             onClick={() => void mudar("desistiu", { status: "desistente" })}
             className="btn btn-ghost btn-sm text-ink-3 hover:text-red-700"
           >
-            Desistiu
+            Registrar desistência
           </BotaoCarregando>
         ) : null}
       </div>
-      {semVaga ? <p className="hint">Turma cheia. Confirme quando abrir vaga.</p> : null}
+      {semVaga ? <p className="hint">Turma completa. A confirmação depende da abertura de vaga.</p> : null}
       {falha ? <p className="field-error">{falha.mensagem}</p> : null}
     </div>
   );
