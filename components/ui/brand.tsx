@@ -1,48 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
 
-export function Brand({
-  tone = "dark",
-  href = "/",
-  size = "md",
-}: {
-  tone?: "dark" | "light";
-  href?: string | null;
-  size?: "sm" | "md" | "lg";
-}) {
-  const box = size === "lg" ? "size-14" : size === "sm" ? "size-9" : "size-11";
-  const kicker = tone === "light" ? "text-white/70" : "text-moss";
-  const name = tone === "light" ? "text-white" : "text-pine";
-
-  const inner = (
-    <span className="flex items-center gap-3">
-      <span
-        className={`grid ${box} shrink-0 place-items-center overflow-hidden rounded-xl bg-white p-1`}
-      >
-        <Image
-          src="/sindicato-sjc.png"
-          alt=""
-          width={56}
-          height={56}
-          unoptimized
-          className="h-full w-full object-contain"
-        />
+/** Logo e nome do sindicato. */
+export function Brand({ tom = "escuro", href = "/" }: { tom?: "escuro" | "claro"; href?: string | null }) {
+  const conteudo = (
+    <span className="flex items-center gap-2.5 sm:gap-3">
+      <span className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full bg-white sm:size-12">
+        <Image src="/logo-sindicato.png" alt="" width={96} height={96} className="size-full object-contain" preload />
       </span>
       <span className="leading-tight">
-        <span className={`block text-[0.62rem] font-bold uppercase tracking-[0.18em] ${kicker}`}>
-          Sindicato Rural
+        <span className={`block text-xs font-semibold sm:text-[0.8125rem] ${tom === "claro" ? "text-brand-100" : "text-ink-3"}`}>
+          Sindicato Rural de
         </span>
-        <span className={`block font-display text-[1.05rem] font-semibold ${name}`}>
+        <span
+          className={`block font-display text-base font-semibold sm:text-lg ${
+            tom === "claro" ? "text-white" : "text-brand-900"
+          }`}
+        >
           São José dos Campos
         </span>
       </span>
     </span>
   );
 
-  if (!href) return inner;
+  if (!href) return conteudo;
   return (
-    <Link href={href} aria-label="Sindicato Rural de São José dos Campos — início">
-      {inner}
+    <Link href={href} aria-label="Sindicato Rural de São José dos Campos: página inicial" className="rounded-xl">
+      {conteudo}
     </Link>
   );
 }
