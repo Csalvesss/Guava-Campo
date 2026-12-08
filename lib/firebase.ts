@@ -8,19 +8,22 @@
 
 import { getApp, getApps, initializeApp, type FirebaseApp } from "firebase/app";
 import type { Auth } from "firebase/auth";
+import { appIdDoFirebase, valorColado } from "./valor-colado";
 
+// Cada variável é lida pelo nome completo para o Next.js gravar o valor no código do navegador.
 const config = {
-  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
-  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
-  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
+  apiKey: valorColado(process.env.NEXT_PUBLIC_FIREBASE_API_KEY),
+  authDomain: valorColado(process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN),
+  projectId: valorColado(process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID),
+  storageBucket: valorColado(process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET),
+  messagingSenderId: valorColado(process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID),
+  // Fora do formato do Firebase, o appId é ignorado: o login funciona sem ele.
+  appId: appIdDoFirebase(process.env.NEXT_PUBLIC_FIREBASE_APP_ID),
+  measurementId: valorColado(process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID),
 };
 
-/** Se as variáveis NEXT_PUBLIC_FIREBASE_* foram informadas no Netlify. */
-export const firebaseConfigurado = Boolean(config.apiKey && config.authDomain && config.projectId && config.appId);
+/** Se as variáveis do login da equipe (NEXT_PUBLIC_FIREBASE_*) foram informadas no Netlify. */
+export const firebaseConfigurado = Boolean(config.apiKey && config.authDomain && config.projectId);
 
 function app(): FirebaseApp | null {
   if (!firebaseConfigurado || typeof window === "undefined") return null;
@@ -38,7 +41,7 @@ export async function authDaEquipe(): Promise<Auth | null> {
 /** Liga ou desliga a contagem de visitas conforme a escolha de cookies. */
 export async function setAnalyticsEnabled(enabled: boolean) {
   const a = app();
-  if (!a || !config.measurementId) return null;
+  if (!a || !config.measurementId || !config.appId) return null;
   const { getAnalytics, isSupported, setAnalyticsCollectionEnabled, setConsent } = await import("firebase/analytics");
   if (!(await isSupported())) return null;
   setConsent({ analytics_storage: enabled ? "granted" : "denied", ad_storage: "denied" });

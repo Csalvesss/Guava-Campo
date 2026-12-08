@@ -8,6 +8,7 @@ import {
 } from "firebase-admin/firestore";
 import { normalizarCpf } from "@/lib/business-rules";
 import type { Aluno, Arquivo, Certificado, Inscricao, Turma } from "@/lib/types";
+import { valorColado } from "@/lib/valor-colado";
 import type { Repo, Tx } from "./repo";
 
 const COLECOES = {
@@ -88,7 +89,7 @@ function lerCredenciais(): Credenciais {
 
 /** Projeto do Firebase usado no login da equipe: o da configuração pública ou o da chave. */
 export function projetoDoFirebase(): string | null {
-  const publico = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim();
+  const publico = valorColado(process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID);
   if (publico) return publico;
   try {
     return lerCredenciais().projectId;

@@ -74,6 +74,9 @@ const MENSAGENS_LOGIN: Record<string, string> = {
     "Este endereço ainda não foi autorizado no Firebase (Authentication › Settings › Authorized domains).",
   "auth/network-request-failed": "Sem conexão com a internet. Verifique a conexão e tente novamente.",
   "auth/operation-not-allowed": "O login com Google ainda não foi ativado no Firebase (Authentication › Sign-in method).",
+  "auth/api-key-not-valid.-please-pass-a-valid-api-key.":
+    "A chave do Firebase cadastrada no Netlify não é válida (variável NEXT_PUBLIC_FIREBASE_API_KEY).",
+  "auth/invalid-api-key": "A chave do Firebase cadastrada no Netlify não é válida (variável NEXT_PUBLIC_FIREBASE_API_KEY).",
 };
 
 export function PainelProvider({ modo, children }: { modo: ModoSistema; children: ReactNode }) {
