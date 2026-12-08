@@ -58,6 +58,36 @@ function firestore(): Firestore {
   return db;
 }
 
+export type DiagnosticoDoBanco = {
+  credencial: "ok" | "ausente" | "invalida";
+  banco: "ok" | "falhou" | "nao_verificado";
+  /** Código do erro (ex.: app/invalid-credential, 5, PERMISSION_DENIED). Nunca a mensagem nem valores. */
+  codigo?: string;
+};
+
+function codigoDoErro(erro: unknown): string {
+  const codigo = (erro as { code?: unknown } | null)?.code;
+  if (typeof codigo === "string" || typeof codigo === "number") return String(codigo).slice(0, 60);
+  return erro instanceof SyntaxError ? "json" : "desconhecido";
+}
+
+/** Confere se a chave do Firebase é aceita e se o banco responde, sem expor valores. */
+export async function diagnosticarBanco(): Promise<DiagnosticoDoBanco> {
+  if (!process.env.FIREBASE_SERVICE_ACCOUNT?.trim()) return { credencial: "ausente", banco: "nao_verificado" };
+  let db: Firestore;
+  try {
+    db = firestore();
+  } catch (erro) {
+    return { credencial: "invalida", banco: "nao_verificado", codigo: codigoDoErro(erro) };
+  }
+  try {
+    await db.collection(COLECOES.turmas).limit(1).get();
+    return { credencial: "ok", banco: "ok" };
+  } catch (erro) {
+    return { credencial: "ok", banco: "falhou", codigo: codigoDoErro(erro) };
+  }
+}
+
 /* Campos auxiliares só para consulta (não fazem parte do tipo). */
 function semAuxiliares<T>(dados: DocumentData | undefined): T | null {
   if (!dados) return null;

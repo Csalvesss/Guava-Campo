@@ -12,10 +12,10 @@ export function rotaPublica<P = Record<string, string>>(
   fn: (c: { req: Request; repo: Repo; segredo: string; params: P }) => Promise<Response>,
 ) {
   return async (req: Request, contexto: ContextoRota<P>): Promise<Response> => {
-    const repo = obterRepo();
-    const segredo = segredoDeSessao();
-    if (!repo || !segredo) return respostaSistemaDesligado();
     try {
+      const repo = obterRepo();
+      const segredo = segredoDeSessao();
+      if (!repo || !segredo) return respostaSistemaDesligado();
       return await fn({ req, repo, segredo, params: await contexto.params });
     } catch (erro) {
       return respostaDeErro(erro);
@@ -28,11 +28,11 @@ export function rotaEquipe<P = Record<string, string>>(
   fn: (c: { req: Request; repo: Repo; equipe: Equipe; params: P }) => Promise<Response>,
 ) {
   return async (req: Request, contexto: ContextoRota<P>): Promise<Response> => {
-    const auth = await autenticarEquipe(req);
-    if (!auth.ok) return auth.resposta;
-    const repo = obterRepo();
-    if (!repo) return respostaSistemaDesligado();
     try {
+      const auth = await autenticarEquipe(req);
+      if (!auth.ok) return auth.resposta;
+      const repo = obterRepo();
+      if (!repo) return respostaSistemaDesligado();
       return await fn({ req, repo, equipe: auth.equipe, params: await contexto.params });
     } catch (erro) {
       return respostaDeErro(erro);
