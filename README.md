@@ -113,10 +113,11 @@ npm run build
 
 1. Repositório conectado; build `npm run build` (o `netlify.toml` fixa Node 22).
    - O build usa o webpack (`next build --webpack`). Com o Turbopack, o `firebase-admin` fica num link com nome trocado que o Netlify não leva para o servidor, e toda rota que usa o Firebase cai com "Internal Server Error".
+   - O login da equipe é conferido com a biblioteca `jose`, e não com `firebase-admin/auth`: esse módulo carrega uma dependência só ESM (`jose` 6, via `jwks-rsa`) que as funções do Netlify não conseguem abrir com `require`. Não volte a importar `firebase-admin/auth` no servidor.
 2. Em **Site configuration > Environment variables**, cadastre as variáveis do `.env.example`. `FIREBASE_SERVICE_ACCOUNT` e `SESSION_SECRET` como secretas e **só no contexto Production**.
    - Cole o JSON da conta de serviço como está, sem base64: as funções do Netlify aceitam até 4 KB de variáveis no total.
 3. Prévias de pull request rodam em demonstração, com dados fictícios, mesmo que a chave do Firebase esteja disponível para elas.
-4. Depois de publicar, abra `/api/saude`. Ele mostra se a chave do Firebase foi aceita, se o banco responde e se `SESSION_SECRET` e `ADMIN_EMAILS` estão cadastrados, sem exibir nenhum valor. Em caso de erro, o campo `codigo` indica a causa (por exemplo, `app/invalid-credential` para chave colada errada, `5` ou `NOT_FOUND` para banco não criado).
+4. Depois de publicar, abra `/api/saude`. Ele mostra se a chave do Firebase foi aceita, se o banco responde e se `SESSION_SECRET` e `ADMIN_EMAILS` estão cadastrados, sem exibir nenhum valor. Em caso de erro, o campo `codigo` indica a causa (por exemplo, `app/invalid-credential` para chave colada errada, `5` ou `NOT_FOUND` para banco não criado). Com a chave inválida, o campo `formato` mostra quantos caracteres foram colados e como o valor começa e termina, para achar uma chave cortada ou colada pela metade sem expor o conteúdo.
 
 ## Dados pessoais
 

@@ -31,6 +31,7 @@ export async function GET() {
     {
       ok,
       modo,
+      node: process.version,
       segredoDeSessao: segredoDeSessao() !== null,
       equipeConfigurada: emailsAutorizados().length > 0,
       ...(banco ?? {}),

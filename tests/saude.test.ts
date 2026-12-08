@@ -45,6 +45,19 @@ describe("verificação de funcionamento", () => {
     const corpo = await (await saude()).json();
     expect(corpo).toMatchObject({ credencial: "invalida", codigo: "json" });
   });
+
+  it("descreve o formato da chave cortada sem mostrar nenhum trecho dela", async () => {
+    const cortada = '{"project_id":"projeto-secreto","private_key":"-----BEGIN PRIVATE KEY-----\\nSEGREDO';
+    producao(cortada);
+    const corpo = await (await saude()).json();
+    expect(corpo).toMatchObject({
+      credencial: "invalida",
+      codigo: "json",
+      node: process.version,
+      formato: { caracteres: cortada.length, comecaCom: "chave", terminaCom: "outro" },
+    });
+    expect(JSON.stringify(corpo)).not.toMatch(/projeto-secreto|SEGREDO|PRIVATE/);
+  });
 });
 
 describe("site com a chave do Firebase errada", () => {
