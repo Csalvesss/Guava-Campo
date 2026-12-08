@@ -27,6 +27,7 @@ function ambiente(modo: "demonstracao" | "producao" | "desligado") {
   vi.stubEnv("FIREBASE_SERVICE_ACCOUNT", modo === "producao" ? "{}" : "");
   vi.stubEnv("SESSION_SECRET", modo === "producao" ? "segredo-de-producao-com-mais-de-24-caracteres" : "");
   vi.stubEnv("ADMIN_EMAILS", "equipe@example.com");
+  vi.stubEnv("NEXT_PUBLIC_FIREBASE_PROJECT_ID", modo === "producao" ? "guava-campo-teste" : "");
 }
 
 beforeEach(() => {

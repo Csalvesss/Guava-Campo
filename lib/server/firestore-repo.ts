@@ -23,11 +23,59 @@ const NOME_APP = "guava-campo-admin";
 
 type Credenciais = { projectId: string; clientEmail: string; privateKey: string };
 
-/** Aceita o JSON da conta de serviço colado direto ou em base64. */
+/** Troca quebras de linha reais dentro de textos do JSON por \n (acontece ao colar a chave). */
+function escaparQuebrasEmTextos(json: string): string {
+  let saida = "";
+  let emTexto = false;
+  let escapando = false;
+  for (const c of json) {
+    if (emTexto && !escapando && (c === "\n" || c === "\r")) {
+      if (c === "\n") saida += "\\n";
+      continue;
+    }
+    saida += c;
+    if (escapando) escapando = false;
+    else if (c === "\\") escapando = emTexto;
+    else if (c === '"') emTexto = !emTexto;
+  }
+  return saida;
+}
+
+/**
+ * Lê o JSON da conta de serviço como foi colado no Netlify. Aceita também os
+ * jeitos comuns de colar errado: entre aspas, como texto JSON escapado, com
+ * quebras de linha reais na chave privada, ou em base64.
+ */
+function interpretarChave(bruto: string): unknown {
+  let texto = bruto.trim();
+  const aspas = texto[0];
+  if ((aspas === "'" || aspas === '"') && texto.endsWith(aspas) && texto.length > 1) {
+    if (aspas === '"') {
+      try {
+        const desembrulhado: unknown = JSON.parse(texto);
+        if (typeof desembrulhado === "string") return interpretarChave(desembrulhado);
+      } catch {
+        /* não era texto JSON: tira só as aspas */
+      }
+    }
+    texto = texto.slice(1, -1).trim();
+  }
+  if (!texto.startsWith("{")) texto = Buffer.from(texto, "base64").toString("utf8").trim();
+  try {
+    return JSON.parse(texto);
+  } catch (erro) {
+    const corrigido = escaparQuebrasEmTextos(texto);
+    if (corrigido === texto) throw erro;
+    return JSON.parse(corrigido);
+  }
+}
+
 function lerCredenciais(): Credenciais {
-  const bruto = (process.env.FIREBASE_SERVICE_ACCOUNT ?? "").trim();
-  const json = bruto.startsWith("{") ? bruto : Buffer.from(bruto, "base64").toString("utf8");
-  const dados = JSON.parse(json) as { project_id?: string; client_email?: string; private_key?: string };
+  const dados = (interpretarChave(process.env.FIREBASE_SERVICE_ACCOUNT ?? "") ?? {}) as {
+    project_id?: string;
+    client_email?: string;
+    private_key?: string;
+  };
   if (!dados.project_id || !dados.client_email || !dados.private_key) {
     throw new Error("FIREBASE_SERVICE_ACCOUNT incompleta: faltam project_id, client_email ou private_key.");
   }
@@ -36,6 +84,17 @@ function lerCredenciais(): Credenciais {
     clientEmail: dados.client_email,
     privateKey: dados.private_key.replace(/\\n/g, "\n"),
   };
+}
+
+/** Projeto do Firebase usado no login da equipe: o da configuração pública ou o da chave. */
+export function projetoDoFirebase(): string | null {
+  const publico = process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID?.trim();
+  if (publico) return publico;
+  try {
+    return lerCredenciais().projectId;
+  } catch {
+    return null;
+  }
 }
 
 type Globais = { __guavaFirestore?: Firestore };
@@ -63,7 +122,34 @@ export type DiagnosticoDoBanco = {
   banco: "ok" | "falhou" | "nao_verificado";
   /** Código do erro (ex.: app/invalid-credential, 5, PERMISSION_DENIED). Nunca a mensagem nem valores. */
   codigo?: string;
+  /** Só com a chave inválida: o formato do que foi colado, sem nenhum trecho do conteúdo. */
+  formato?: FormatoDaChave;
 };
+
+type FormatoDaChave = {
+  caracteres: number;
+  comecaCom: "chave" | "aspas" | "outro";
+  terminaCom: "chave" | "aspas" | "outro";
+  /** Posição do primeiro caractere que impediu a leitura do JSON. */
+  posicaoDoErro?: number;
+};
+
+function bordaDaChave(c: string | undefined): FormatoDaChave["comecaCom"] {
+  if (c === "{" || c === "}") return "chave";
+  if (c === '"' || c === "'") return "aspas";
+  return "outro";
+}
+
+function formatoDaChave(erro: unknown): FormatoDaChave {
+  const bruto = (process.env.FIREBASE_SERVICE_ACCOUNT ?? "").trim();
+  const posicao = erro instanceof SyntaxError ? erro.message.match(/position (\d+)/)?.[1] : undefined;
+  return {
+    caracteres: bruto.length,
+    comecaCom: bordaDaChave(bruto[0]),
+    terminaCom: bordaDaChave(bruto[bruto.length - 1]),
+    ...(posicao ? { posicaoDoErro: Number(posicao) } : {}),
+  };
+}
 
 function codigoDoErro(erro: unknown): string {
   const codigo = (erro as { code?: unknown } | null)?.code;
@@ -78,7 +164,7 @@ export async function diagnosticarBanco(): Promise<DiagnosticoDoBanco> {
   try {
     db = firestore();
   } catch (erro) {
-    return { credencial: "invalida", banco: "nao_verificado", codigo: codigoDoErro(erro) };
+    return { credencial: "invalida", banco: "nao_verificado", codigo: codigoDoErro(erro), formato: formatoDaChave(erro) };
   }
   try {
     await db.collection(COLECOES.turmas).limit(1).get();
