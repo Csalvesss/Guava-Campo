@@ -12,15 +12,20 @@ export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ turmaId: string }> };
 
-async function carregar(turmaId: string): Promise<TurmaPublica | null | "desligado"> {
-  const repo = obterRepo();
-  if (!repo) return "desligado";
-  return obterTurmaPublica(repo, turmaId);
+async function carregar(turmaId: string): Promise<TurmaPublica | null | "desligado" | "indisponivel"> {
+  try {
+    const repo = obterRepo();
+    if (!repo) return "desligado";
+    return await obterTurmaPublica(repo, turmaId);
+  } catch (erro) {
+    console.error("[inscricao] não foi possível carregar a turma", erro);
+    return "indisponivel";
+  }
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const turma = await carregar((await params).turmaId);
-  if (!turma || turma === "desligado") return { title: "Inscrição", robots: { index: false } };
+  if (!turma || typeof turma === "string") return { title: "Inscrição", robots: { index: false } };
   return {
     title: `Inscrição: ${turma.cursoNome}`,
     description: `Inscrição gratuita no curso ${turma.cursoNome}, do SENAR-SP, em ${turma.municipio}.`,
@@ -30,13 +35,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function PaginaInscricao({ params }: Props) {
   const turma = await carregar((await params).turmaId);
   if (!turma) notFound();
-  const comFicha = turma !== "desligado" && turma.aceitaInscricao;
+  const comFicha = typeof turma !== "string" && turma.aceitaInscricao;
 
   return (
     <div className={`mx-auto px-4 pt-3 pb-12 sm:px-6 sm:pt-8 sm:pb-16 ${comFicha ? "max-w-6xl" : "max-w-3xl"}`}>
       {comFicha ? null : <VoltarAosCursos />}
 
-      {turma === "desligado" ? (
+      {turma === "indisponivel" ? (
+        <Aviso
+          titulo="Não foi possível carregar a turma"
+          texto="Tente novamente em alguns instantes. Se o problema persistir, entre em contato com o Sindicato Rural."
+        />
+      ) : turma === "desligado" ? (
         <Aviso
           titulo="Inscrições online em breve"
           texto="No momento, as inscrições são realizadas diretamente com o Sindicato Rural."

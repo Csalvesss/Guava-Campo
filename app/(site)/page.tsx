@@ -12,9 +12,9 @@ import { categoriaDescricoes, categoriaLabels, type CategoriaAluno } from "@/lib
 export const dynamic = "force-dynamic";
 
 async function carregarTurmas(): Promise<TurmaPublica[] | null> {
-  const repo = obterRepo();
-  if (!repo) return [];
   try {
+    const repo = obterRepo();
+    if (!repo) return [];
     return await listarTurmasPublicas(repo);
   } catch (erro) {
     console.error("[inicio] não foi possível carregar as turmas", erro);
