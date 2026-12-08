@@ -216,11 +216,11 @@ function TelaDeAcesso({ children }: { children: ReactNode }) {
         </div>
         <div className="card p-6 sm:p-8">{children}</div>
         <p className="mt-6 text-center text-ink-3">
-          É aluno? Veja suas inscrições em{" "}
+          Participante dos cursos? Consulte suas inscrições em{" "}
           <Link href="/minhas-inscricoes" className="link">
             Minhas inscrições
           </Link>
-          , sem login.
+          .
         </p>
       </div>
     </main>
